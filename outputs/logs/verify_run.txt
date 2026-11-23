@@ -1,0 +1,953 @@
+Console output is being saved to: C:\Users\ahmet\Desktop\solar_radiation_framework_v13\outputs\logs\output.txt
+
+==================================================
+STEP 1 starts
+==================================================
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 2580 entries, 0 to 2579
+Data columns (total 30 columns):
+ #   Column                                       Non-Null Count  Dtype  
+---  ------                                       --------------  -----  
+ 0   Year                                         2580 non-null   int64  
+ 1   Month                                        2580 non-null   int64  
+ 2   Day                                          2580 non-null   int64  
+ 3   Hour                                         2580 non-null   int64  
+ 4   Minute                                       2580 non-null   int64  
+ 5   Temperature                                  2580 non-null   float64
+ 6   Alpha                                        2580 non-null   float64
+ 7   Aerosol Optical Depth                        2580 non-null   float64
+ 8   Asymmetry                                    2580 non-null   float64
+ 9   Clearsky DHI                                 2580 non-null   int64  
+ 10  Clearsky DNI                                 2580 non-null   int64  
+ 11  Clearsky GHI                                 2580 non-null   int64  
+ 12  Cloud Fill Flag                              2580 non-null   int64  
+ 13  Cloud Type                                   2580 non-null   int64  
+ 14  Dew Point                                    2580 non-null   float64
+ 15  DHI                                          2580 non-null   int64  
+ 16  DNI                                          2580 non-null   int64  
+ 17  Fill Flag                                    2580 non-null   int64  
+ 18  GHI                                          2580 non-null   int64  
+ 19  Ozone                                        2580 non-null   float64
+ 20  Relative Humidity                            2580 non-null   float64
+ 21  Solar Zenith Angle                           2580 non-null   float64
+ 22  SSA                                          2580 non-null   float64
+ 23  Surface Albedo                               2580 non-null   float64
+ 24  Pressure                                     2580 non-null   int64  
+ 25  Precipitable Water                           2580 non-null   float64
+ 26  Wind Direction                               2580 non-null   int64  
+ 27  Wind Speed                                   2580 non-null   float64
+ 28  Global Horizontal UV Irradiance (280-400nm)  2580 non-null   float64
+ 29  Global Horizontal UV Irradiance (295-385nm)  2580 non-null   float64
+dtypes: float64(14), int64(16)
+memory usage: 604.8 KB
+See  nummber of rows and columns:
+Rows    : 2580    :one row per hour makes 8,760 rows per year  (365*24) 
+Columns   : 30    :number of measured  parameters(features)
+
+
+All column names:
+   1. Year
+   2. Month
+   3. Day
+   4. Hour
+   5. Minute
+   6. Temperature
+   7. Alpha
+   8. Aerosol Optical Depth
+   9. Asymmetry
+  10. Clearsky DHI
+  11. Clearsky DNI
+  12. Clearsky GHI
+  13. Cloud Fill Flag
+  14. Cloud Type
+  15. Dew Point
+  16. DHI
+  17. DNI
+  18. Fill Flag
+  19. GHI
+  20. Ozone
+  21. Relative Humidity
+  22. Solar Zenith Angle
+  23. SSA
+  24. Surface Albedo
+  25. Pressure
+  26. Precipitable Water
+  27. Wind Direction
+  28. Wind Speed
+  29. Global Horizontal UV Irradiance (280-400nm)
+  30. Global Horizontal UV Irradiance (295-385nm)
+
+Min-max-mean of the important columns:
+           GHI      DNI  Temperature  Relative Humidity  Pressure  Wind Speed  Solar Zenith Angle  Cloud Type
+count  2580.00  2580.00      2580.00            2580.00   2580.00     2580.00             2580.00     2580.00
+mean    164.60   184.22        15.43              83.58   1015.80        3.58               95.89        3.22
+std     253.03   313.97         5.38              15.85      5.92        1.66               40.30        3.30
+min       0.00     0.00        -3.10              32.39    999.00        0.30               20.68        0.00
+25%       0.00     0.00        12.00              73.32   1012.00        2.40               59.22        0.00
+50%       0.00     0.00        16.10              87.78   1016.00        3.30               94.59        3.00
+75%     268.00   246.75        19.40              98.20   1020.00        4.50              132.02        7.00
+max    1017.00  1019.00        25.60             100.00   1033.00       10.30              170.89        9.00
+
+Number of missing values per column:
+GHI                   0
+DNI                   0
+Temperature           0
+Relative Humidity     0
+Pressure              0
+Wind Speed            0
+Solar Zenith Angle    0
+Cloud Type            0
+
+
+Key column counts:
+                Category  Count
+         Numeric columns      8
+     Non-numeric columns      0
+All selected key columns      8
+
+
+Night time check on GHI and DNI:
+Daytime hours (GHI > 0)    : 1238
+Night-time hours (GHI=0)   : 1342
+Total hours                : 2580
+
+
+STEP 1 finished
+=======================================================
+
+
+5 sample datetime values are:
+0   2024-01-01 00:00:00
+1   2024-01-01 01:00:00
+2   2024-01-01 02:00:00
+3   2024-01-01 03:00:00
+4   2024-01-01 04:00:00
+
+
+Time-series plots use a single year only: 2024  (2580 hourly rows)
+
+
+==================================================
+STEP 1 finished.
+==================================================
+
+
+==================================================
+STEP 2 starts. New features are calculated and plotted
+==================================================
+
+Calculate Delta: delta = 23.45 * sin( (360/365) * (284 + n) )
+  Minimum value : -23.01°  (around Dec 21)
+  Maximum value : 10.51°  (around Jun 21)
+  Value on Jan 1: -23.01°
+
+Calculating cos(zenith) and Ho_hourly for each hour:
+KT close to 1 means:     Very clear sky or little cloud  
+KT close to 0 means:      Heavily overcast, most sunlight blocked
+
+
+KT calculation formulas: 
++-----------+--------------------------------------------------------------------+-----------------------------------------------------+
+| No        | Formula                                                            | Expalanation                                        |
++===========+====================================================================+=====================================================+
+| Formula 1 | Gsc = 1367                                                         | solar constant in W/m2                              |
++-----------+--------------------------------------------------------------------+-----------------------------------------------------+
+| Formula 2 | cos(zenith) = cos(Solar Zenith Angle)                              | angle penalty for low sun                           |
++-----------+--------------------------------------------------------------------+-----------------------------------------------------+
+| Formula 3 | Ho_hourly   = Gsc * (1 + 0.033 * cos(360 * n / 365)) * cos(zenith) | # Hourly extraterrestrial irradiance (W/m2)         |
++-----------+--------------------------------------------------------------------+-----------------------------------------------------+
+| Formula 4 | GHI_daily_Wh  = sum(GHI)                                           | Hourly GHI summed over 24 hours (Wh/m2)             |
++-----------+--------------------------------------------------------------------+-----------------------------------------------------+
+| Formula 5 | Ho_daily_Wh   = sum(Ho_hourly)                                     | Hourly Ho summed over 24 hours (Wh/m2)              |
++-----------+--------------------------------------------------------------------+-----------------------------------------------------+
+| Formula 6 | delta0 = first delta value of the day                              | Declination angle at the start of the day (degrees) |
++-----------+--------------------------------------------------------------------+-----------------------------------------------------+
+| Formula 7 | KT = GHI_daily_kWh / Ho_daily_kWh                                  | Clearness index (dimensionless)                     |
++-----------+--------------------------------------------------------------------+-----------------------------------------------------+
+
+Min-Max-Mean (KT) Values:
+  Number of days : 108
+  KT minimum     : 0.083  (heavily overcast day)
+  KT maximum     : 1.500  (very clear day)
+  KT annual mean : 0.515
+
+### Min-Max-Mean (KT) Values
+
+| Metric         |   Value | Condition / Context   |
+|----------------|---------|-----------------------|
+| Number of days | 108     | Total days processed  |
+| KT minimum     |   0.083 | Heavily overcast day  |
+| KT maximum     |   1.5   | Very clear day        |
+| KT annual mean |   0.515 | Yearly average        |
+
+Sample of calculated KT values of daily table (first 5 days):
+ Year  Month  Day   delta  GHI_daily_kWh  Ho_daily_kWh    KT   delta
+ 2024      1    1 -23.012          2.250         5.591 0.402 -23.012
+ 2024      1    2 -22.931          3.704         5.606 0.661 -22.931
+ 2024      1    3 -22.843          2.626         5.622 0.467 -22.843
+ 2024      1    4 -22.748          4.155         5.639 0.737 -22.748
+ 2024      1    5 -22.647          1.150         5.658 0.203 -22.647
+
+
+New Columns and DataFrames after New Feature calculations: 
+  Two new columns added to hourly  df       : delta, day_of_year, cos_zenith, Ho_hourly
+  One new dataframe produced                : daily0  (108 rows, one per day across all years)
+  Daily0 data frame is produced. It contains  : GHI_daily_kWh, Ho_daily_kWh, KT, delta
+
+
+==================================================
+STEP 2  finished
+==================================================
+
+
+All HOURLY columns in (df) df:
+   1. Year
+   2. Month
+   3. Day
+   4. Hour
+   5. Minute
+   6. Temperature
+   7. Alpha
+   8. Aerosol Optical Depth
+   9. Asymmetry
+  10. Clearsky DHI
+  11. Clearsky DNI
+  12. Clearsky GHI
+  13. Cloud Fill Flag
+  14. Cloud Type
+  15. Dew Point
+  16. DHI
+  17. DNI
+  18. Fill Flag
+  19. GHI
+  20. Ozone
+  21. Relative Humidity
+  22. Solar Zenith Angle
+  23. SSA
+  24. Surface Albedo
+  25. Pressure
+  26. Precipitable Water
+  27. Wind Direction
+  28. Wind Speed
+  29. Global Horizontal UV Irradiance (280-400nm)
+  30. Global Horizontal UV Irradiance (295-385nm)
+  31. datetime
+  32. day_of_year
+  33. delta
+  34. cos_zenith
+  35. Ho_hourly
+
+
+All DAILY columns in (daily0) df:
+   1. Year
+   2. Month
+   3. Day
+   4. GHI_daily_Wh
+   5. Ho_daily_Wh
+   6. delta
+   7. GHI_daily_kWh
+   8. Ho_daily_kWh
+   9. KT
+  10. date
+
+
+==================================================
+STEP 3 starts
+==================================================
+
+sunrise:  11
+sunset : 23
+Hourly Dataset Preparation: 
+Total hourly rows        : 2580
+Daytime rows (11-23)      : 1392
+Night rows removed       : 1188
+
+## Observe daytime hours for GHI and DNI :
+    Year  Month  Day  Hour  GHI  DNI
+11  2024      1    1    11    0    0
+12  2024      1    1    12    0    0
+13  2024      1    1    13   70  350
+14  2024      1    1    14  208  359
+15  2024      1    1    15  231   52
+16  2024      1    1    16  258   22
+17  2024      1    1    17  335   63
+18  2024      1    1    18  291   32
+19  2024      1    1    19  347  144
+20  2024      1    1    20  243  126
+21  2024      1    1    21  190  226
+22  2024      1    1    22   77  271
+23  2024      1    1    23    0    0
+35  2024      1    2    11    0    0
+36  2024      1    2    12    0    0
+37  2024      1    2    13   64  216
+38  2024      1    2    14  266  718
+39  2024      1    2    15  437  806
+40  2024      1    2    16  539  762
+41  2024      1    2    17  646  932
+42  2024      1    2    18  551  594
+43  2024      1    2    19  464  468
+44  2024      1    2    20  400  558
+45  2024      1    2    21  263  574
+46  2024      1    2    22   74  153
+['CloudType_0', 'CloudType_2', 'CloudType_3', 'CloudType_4', 'CloudType_5', 'CloudType_6', 'CloudType_7', 'CloudType_8', 'CloudType_9']
+      Year  Month  Day  ...  CloudType_7  CloudType_8  CloudType_9
+11    2024      1    1  ...            0            0            0
+12    2024      1    1  ...            0            0            0
+13    2024      1    1  ...            0            0            0
+14    2024      1    1  ...            0            0            0
+15    2024      1    1  ...            0            0            0
+...    ...    ...  ...  ...          ...          ...          ...
+2564  2024      4   16  ...            1            0            0
+2565  2024      4   16  ...            1            0            0
+2566  2024      4   16  ...            1            0            0
+2567  2024      4   16  ...            1            0            0
+2579  2024      4   17  ...            1            0            0
+
+[1392 rows x 44 columns]
+## All feature columns (15 total):
+   1. Temperature
+
+   2. Wind Speed
+
+   3. delta
+
+   4. Solar Zenith Angle
+
+   5. Pressure
+
+   6. Relative Humidity
+
+   7. CloudType_0
+
+   8. CloudType_2
+
+   9. CloudType_3
+
+  10. CloudType_4
+
+  11. CloudType_5
+
+  12. CloudType_6
+
+  13. CloudType_7
+
+  14. CloudType_8
+
+  15. CloudType_9
+
+## All target columns (2 total):
+  1. GHI (target for GHI model)
+  2. DNI (target for DNI model)
+
+
+Summary statistics for daytime dataframe (min / mean / max):
+         T     W  delta      z       P      H  Cloud Type     GHI     DNI
+min   -3.1   0.3  -23.0   20.7   999.0   32.4         0.0     0.0     0.0
+mean  16.6   3.6   -9.1   63.9  1015.9   77.2         3.3   305.1   341.4
+max   25.6  10.3   10.5  108.6  1033.0  100.0         9.0  1017.0  1019.0
+
+Number of sets after split (80% train / 20% test):
+  GHI - Training rows : 1113
+  GHI - Testing rows  : 279
+  DNI - Training rows : 1113
+  DNI - Testing rows  : 279
+
+ Split preparation is done. Ready for model training
+
+  New variables that are filled with %80/%20 train/test data:
+  GHI variables:   X_ghi_train, X_ghi_test, y_ghi_train, y_ghi_test
+  DNI variables:   X_dni_train, X_dni_test, y_dni_train, y_dni_test
+  Feature X matrix shape : (1392, 15)   
+
+
+Dataset summary table:
+              Metric               Value
+   Total hourly rows                2580
+Daytime rows (11-23)                1392
+  Night rows removed                1188
+     Feature columns                  15
+      GHI train rows                1113
+       GHI test rows                 279
+      DNI train rows                1113
+       DNI test rows                 279
+Feature matrix shape 1392 rows x 15 cols
+
+==================================================
+###STEP 3  finished.
+==================================================
+
+
+
+==================================================
+STEP 4  starts
+==================================================
+
+Hourly to Daily Aggregation Procedure:
+Preview of df (first 50 rows) before daily aggregation - checking night values are present:
+    Year  Month  Day  Hour  GHI  DNI
+0   2024      1    1     0    0    0
+1   2024      1    1     1    0    0
+2   2024      1    1     2    0    0
+3   2024      1    1     3    0    0
+4   2024      1    1     4    0    0
+5   2024      1    1     5    0    0
+6   2024      1    1     6    0    0
+7   2024      1    1     7    0    0
+8   2024      1    1     8    0    0
+9   2024      1    1     9    0    0
+10  2024      1    1    10    0    0
+11  2024      1    1    11    0    0
+12  2024      1    1    12    0    0
+13  2024      1    1    13   70  350
+14  2024      1    1    14  208  359
+15  2024      1    1    15  231   52
+16  2024      1    1    16  258   22
+17  2024      1    1    17  335   63
+18  2024      1    1    18  291   32
+19  2024      1    1    19  347  144
+20  2024      1    1    20  243  126
+21  2024      1    1    21  190  226
+22  2024      1    1    22   77  271
+23  2024      1    1    23    0    0
+24  2024      1    2     0    0    0
+25  2024      1    2     1    0    0
+26  2024      1    2     2    0    0
+27  2024      1    2     3    0    0
+28  2024      1    2     4    0    0
+29  2024      1    2     5    0    0
+30  2024      1    2     6    0    0
+31  2024      1    2     7    0    0
+32  2024      1    2     8    0    0
+33  2024      1    2     9    0    0
+34  2024      1    2    10    0    0
+35  2024      1    2    11    0    0
+36  2024      1    2    12    0    0
+37  2024      1    2    13   64  216
+38  2024      1    2    14  266  718
+39  2024      1    2    15  437  806
+40  2024      1    2    16  539  762
+41  2024      1    2    17  646  932
+42  2024      1    2    18  551  594
+43  2024      1    2    19  464  468
+44  2024      1    2    20  400  558
+45  2024      1    2    21  263  574
+46  2024      1    2    22   74  153
+47  2024      1    2    23    0    0
+48  2024      1    3     0    0    0
+49  2024      1    3     1    0    0
+
+GHI & DNI         :       Summed (total energy) 
+Temperature & Wind:       Averaged  
+Properties of prepared daily dataset: 
+Total days in dataset : 108     (one row per day)
+All column names in DAILY data frame (daily):
+   1. Year
+   2. Month
+   3. Day
+   4. GHI_daily_Wh
+   5. DNI_daily_Wh
+   6. Ho_daily_Wh
+   7. delta
+   8. T_avg
+   9. W_avg
+  10. P_avg
+  11. H_avg
+
+List column names for daily model:
+  1. T_avg
+  2. W_avg
+  3. delta
+  4. P_avg
+  5. H_avg
+  6. KT
+List column names for daily model:
+  1. GHI_daily_kWh (target for GHI model)
+  2. DNI_daily_kWh (target for DNI model)
+Summary statistics for daily dataframe (min / mean / max):
+      T_avg  W_avg  delta    P_avg  H_avg    KT   GHI    DNI
+min    0.20   1.39 -23.01   999.96  55.46  0.08  0.01   0.00
+mean  15.46   3.58  -8.91  1015.79  83.64  0.51  3.93   4.40
+max   23.01   8.38  10.51  1031.29  99.94  1.50  7.84  10.21
+
+
+Dataset split (80% train / 20% test):
+  GHI daily - Training days : 86
+  GHI daily - Testing days  : 22
+  DNI daily - Training days : 86
+  DNI daily - Testing days  : 22
+
+First 5 rows of the daily feature table:
+ T_avg  W_avg   delta    P_avg  H_avg    KT  GHI_daily_kWh  DNI_daily_kWh
+12.750  1.892 -23.012 1020.667 90.614 0.402          2.250          1.645
+ 8.912  4.196 -22.931 1023.583 73.240 0.661          3.704          5.781
+ 9.379  4.483 -22.843 1017.583 86.743 0.467          2.626          3.071
+ 8.579  2.921 -22.748 1020.125 84.723 0.737          4.155          8.191
+10.875  5.000 -22.647 1014.208 90.935 0.203          1.150          0.507
+
+Daily dataset summary table:
+              Metric             Value
+    Total daily rows               108
+     Feature columns                 6
+      GHI train days                86
+       GHI test days                22
+      DNI train days                86
+       DNI test days                22
+Feature matrix shape 108 rows x 6 cols
+
+ Step 4 done. Ready for model training in Step 5.
+ New variables (X_ghi_d_train, X_ghi_d_test etc.) added to memory for daily model training and testing:
+  Feature matrix shape : (108, 6)
+
+==================================================
+# STEP 4 finished
+==================================================
+
+
+==================================================
+STEP 5 starts
+==================================================
+
+Training all models on all four experiments: 
+
+-----------------------------------------------------------------
+  Experiment : Hourly GHI
+  Train rows : 1113    Test rows : 279
+-----------------------------------------------------------------
+  Model            R2       MAE         MSE      RMSE     MASE
+  ----------  -------  --------  ----------  --------  -------
+  LR           0.8065   95.5241  13980.2165  118.2380   0.3284
+  DT           0.8792   52.8387   8729.7133   93.4329   0.1817
+  RF           0.9514   37.0364   3510.7687   59.2517   0.1273
+  GBM          0.9453   42.6856   3956.1618   62.8980   0.1468
+  HistGBRT     0.9573   35.7045   3085.0718   55.5434   0.1228
+  XGBoost      0.9529   36.9961   3405.5754   58.3573   0.1272
+  k-NN         0.8837   65.7247   8403.7070   91.6717   0.2260
+  Hybrid_3     0.9459   41.9800   3908.5010   62.5180   0.1443
+  Hybrid_4     0.9533   37.4739   3375.5488   58.0995   0.1288
+  Hybrid_5     0.9572   35.4641   3093.5428   55.6196   0.1219
+  Hybrid_6     0.9582   34.9616   3021.5801   54.9689   0.1202
+
+  Best model for Hourly GHI : Hybrid_6  (R2 = 0.9582)
+
+-----------------------------------------------------------------
+  Experiment : Hourly DNI
+  Train rows : 1113    Test rows : 279
+-----------------------------------------------------------------
+  Model            R2       MAE         MSE      RMSE     MASE
+  ----------  -------  --------  ----------  --------  -------
+  LR           0.7909  134.7408  26768.5387  163.6109   0.3585
+  DT           0.8880   74.7240  14337.5986  119.7397   0.1988
+  RF           0.9339   63.5395   8458.6401   91.9709   0.1690
+  GBM          0.9340   67.4169   8448.9658   91.9183   0.1793
+  HistGBRT     0.9348   64.1951   8351.9773   91.3892   0.1708
+  XGBoost      0.9276   64.7243   9265.7949   96.2590   0.1722
+  k-NN         0.8969   80.5599  13192.0357  114.8566   0.2143
+  Hybrid_3     0.9384   62.4204   7879.9081   88.7688   0.1661
+  Hybrid_4     0.9375   61.6862   8004.4158   89.4674   0.1641
+  Hybrid_5     0.9375   60.7435   7997.9222   89.4311   0.1616
+  Hybrid_6     0.9383   60.5955   7894.4924   88.8510   0.1612
+
+  Best model for Hourly DNI : Hybrid_3  (R2 = 0.9384)
+
+-----------------------------------------------------------------
+  Experiment : Daily GHI
+  Train rows : 86    Test rows : 22
+-----------------------------------------------------------------
+  Model            R2       MAE         MSE      RMSE     MASE
+  ----------  -------  --------  ----------  --------  -------
+  LR           0.2491    1.0754      2.1114    1.4531      nan
+  DT           0.4857    0.5810      1.4463    1.2026      nan
+  RF           0.9528    0.2565      0.1328    0.3645      nan
+  GBM          0.9500    0.2074      0.1405    0.3749      nan
+  HistGBRT     0.9163    0.4066      0.2353    0.4851      nan
+  XGBoost      0.8404    0.3441      0.4488    0.6700      nan
+  k-NN         0.6342    0.7913      1.0286    1.0142      nan
+  Hybrid_3     0.9174    0.2495      0.2324    0.4820      nan
+  Hybrid_4     0.9531    0.2382      0.1318    0.3630      nan
+  Hybrid_5     0.9272    0.2696      0.2047    0.4525      nan
+  Hybrid_6     0.9272    0.2690      0.2048    0.4526      nan
+
+  Best model for Daily GHI : Hybrid_4  (R2 = 0.9531)
+
+-----------------------------------------------------------------
+  Experiment : Daily DNI
+  Train rows : 86    Test rows : 22
+-----------------------------------------------------------------
+  Model            R2       MAE         MSE      RMSE     MASE
+  ----------  -------  --------  ----------  --------  -------
+  LR           0.2443    2.0669      6.8983    2.6265      nan
+  DT           0.9238    0.5988      0.6952    0.8338      nan
+  RF           0.9607    0.4636      0.3589    0.5991      nan
+  GBM          0.9665    0.4604      0.3055    0.5527      nan
+  HistGBRT     0.9600    0.4723      0.3649    0.6040      nan
+  XGBoost      0.9535    0.5141      0.4241    0.6513      nan
+  k-NN         0.5466    1.6968      4.1387    2.0344      nan
+  Hybrid_3     0.9554    0.5387      0.4073    0.6382      nan
+  Hybrid_4     0.9570    0.5235      0.3927    0.6266      nan
+  Hybrid_5     0.9555    0.5282      0.4059    0.6371      nan
+  Hybrid_6     0.9563    0.5231      0.3992    0.6318      nan
+
+  Best model for Daily DNI : GBM  (R2 = 0.9665)
+HOURLY-ONLY METRICS TABLE (rows = models, columns = metric-target, GHI-h & DNI-h):
+   Model  R2-GHI-h  R2-DNI-h  MAE-GHI-h  MAE-DNI-h  MSE-GHI-h  MSE-DNI-h  RMSE-GHI-h  RMSE-DNI-h  MASE-GHI-h  MASE-DNI-h
+      LR     0.806     0.791     95.524    134.741  13980.216  26768.539     118.238     163.611       0.328       0.358
+      DT     0.879     0.888     52.839     74.724   8729.713  14337.599      93.433     119.740       0.182       0.199
+      RF     0.951     0.934     37.036     63.540   3510.769   8458.640      59.252      91.971       0.127       0.169
+     GBM     0.945     0.934     42.686     67.417   3956.162   8448.966      62.898      91.918       0.147       0.179
+HistGBRT     0.957     0.935     35.704     64.195   3085.072   8351.977      55.543      91.389       0.123       0.171
+ XGBoost     0.953     0.928     36.996     64.724   3405.575   9265.795      58.357      96.259       0.127       0.172
+    k-NN     0.884     0.897     65.725     80.560   8403.707  13192.036      91.672     114.857       0.226       0.214
+Hybrid_3     0.946     0.938     41.980     62.420   3908.501   7879.908      62.518      88.769       0.144       0.166
+Hybrid_4     0.953     0.938     37.474     61.686   3375.549   8004.416      58.100      89.467       0.129       0.164
+Hybrid_5     0.957     0.938     35.464     60.744   3093.543   7997.922      55.620      89.431       0.122       0.162
+Hybrid_6     0.958     0.938     34.962     60.596   3021.580   7894.492      54.969      88.851       0.120       0.161
+DAILY-ONLY METRICS TABLE (rows = models, columns = metric-target, GHI-d & DNI-d):
+   Model  R2-GHI-d  R2-DNI-d  MAE-GHI-d  MAE-DNI-d  MSE-GHI-d  MSE-DNI-d  RMSE-GHI-d  RMSE-DNI-d  MASE-GHI-d  MASE-DNI-d
+      LR     0.249     0.244      1.075      2.067      2.111      6.898       1.453       2.626         NaN         NaN
+      DT     0.486     0.924      0.581      0.599      1.446      0.695       1.203       0.834         NaN         NaN
+      RF     0.953     0.961      0.256      0.464      0.133      0.359       0.364       0.599         NaN         NaN
+     GBM     0.950     0.966      0.207      0.460      0.140      0.306       0.375       0.553         NaN         NaN
+HistGBRT     0.916     0.960      0.407      0.472      0.235      0.365       0.485       0.604         NaN         NaN
+ XGBoost     0.840     0.954      0.344      0.514      0.449      0.424       0.670       0.651         NaN         NaN
+    k-NN     0.634     0.547      0.791      1.697      1.029      4.139       1.014       2.034         NaN         NaN
+Hybrid_3     0.917     0.955      0.250      0.539      0.232      0.407       0.482       0.638         NaN         NaN
+Hybrid_4     0.953     0.957      0.238      0.524      0.132      0.393       0.363       0.627         NaN         NaN
+Hybrid_5     0.927     0.956      0.270      0.528      0.205      0.406       0.452       0.637         NaN         NaN
+Hybrid_6     0.927     0.956      0.269      0.523      0.205      0.399       0.453       0.632         NaN         NaN
+
+==================================================
+STEP 6 starts
+==================================================
+
+10-Fold Cross-Validation Results: 
+(Each score is the average across 10 independent folds)
+
+-----------------------------------------------------------------
+  Experiment : Hourly GHI   |   Total rows : 1392
+  Each fold  : ~139 rows for testing, ~1253 rows for training
+-----------------------------------------------------------------
+  Model          CV R2     CV MAE    CV RMSE
+  ----------  --------  ---------  ---------
+  LR            0.8319    90.0002   111.9828  (±0.0229)
+  DT            0.9019    51.4282    84.9115  (±0.0281)
+  RF            0.9447    39.3406    63.6369  (±0.0165)
+  GBM           0.9386    44.7183    67.2548  (±0.0157)
+  HistGBRT      0.9472    38.8825    62.1733  (±0.0167)
+  XGBoost       0.9479    38.5662    61.6291  (±0.0163)
+  k-NN          0.8939    64.6586    88.7260  (±0.0203)
+  Hybrid_3      0.9433    42.5140    64.7095  (±0.0135)
+  Hybrid_4      0.9466    40.2307    62.6940  (±0.0144)
+  Hybrid_5      0.9486    39.2313    61.4046  (±0.0147)
+  Hybrid_6      0.9493    38.9571    60.9712  (±0.0148)
+
+  Best model : Hybrid_6  (CV R2 = 0.9493  ± 0.0148)
+
+-----------------------------------------------------------------
+  Experiment : Hourly DNI   |   Total rows : 1392
+  Each fold  : ~139 rows for testing, ~1253 rows for training
+-----------------------------------------------------------------
+  Model          CV R2     CV MAE    CV RMSE
+  ----------  --------  ---------  ---------
+  LR            0.7804   137.2746   166.6517  (±0.0276)
+  DT            0.8575    82.0167   133.6316  (±0.0320)
+  RF            0.9212    66.0740    99.2978  (±0.0185)
+  GBM           0.9126    73.1343   104.4772  (±0.0220)
+  HistGBRT      0.9233    65.6223    97.8409  (±0.0195)
+  XGBoost       0.9180    66.9193   101.0963  (±0.0211)
+  k-NN          0.8781    84.4809   123.6382  (±0.0253)
+  Hybrid_3      0.9159    70.1139   102.4922  (±0.0210)
+  Hybrid_4      0.9205    65.7440    99.6256  (±0.0205)
+  Hybrid_5      0.9214    64.9861    99.0881  (±0.0203)
+  Hybrid_6      0.9223    64.4935    98.4770  (±0.0200)
+
+  Best model : HistGBRT  (CV R2 = 0.9233  ± 0.0195)
+
+-----------------------------------------------------------------
+  Experiment : Daily GHI   |   Total rows : 108
+  Each fold  : ~10 rows for testing, ~98 rows for training
+-----------------------------------------------------------------
+  Model          CV R2     CV MAE    CV RMSE
+  ----------  --------  ---------  ---------
+  LR            0.4513     0.7024     1.0948  (±0.9390)
+  DT            0.8228     0.4065     0.6237  (±0.3351)
+  RF            0.8620     0.3021     0.5152  (±0.3008)
+  GBM           0.8621     0.2618     0.4871  (±0.3274)
+  HistGBRT      0.8405     0.4262     0.6371  (±0.2619)
+  XGBoost       0.8265     0.3466     0.5855  (±0.3218)
+  k-NN          0.7434     0.5893     0.8461  (±0.2434)
+  Hybrid_3      0.8542     0.2856     0.5032  (±0.3481)
+  Hybrid_4      0.8535     0.2936     0.5065  (±0.3489)
+  Hybrid_5      0.8518     0.2954     0.5121  (±0.3457)
+  Hybrid_6      0.8514     0.2959     0.5136  (±0.3463)
+
+  Best model : GBM  (CV R2 = 0.8621  ± 0.3274)
+
+-----------------------------------------------------------------
+  Experiment : Daily DNI   |   Total rows : 108
+  Each fold  : ~10 rows for testing, ~98 rows for training
+-----------------------------------------------------------------
+  Model          CV R2     CV MAE    CV RMSE
+  ----------  --------  ---------  ---------
+  LR            0.5203     1.3644     1.9131  (±0.7147)
+  DT            0.8731     0.6827     0.9999  (±0.1872)
+  RF            0.8989     0.5164     0.8293  (±0.1873)
+  GBM           0.8920     0.5487     0.8699  (±0.1932)
+  HistGBRT      0.8984     0.6026     0.8947  (±0.1604)
+  XGBoost       0.8762     0.5911     0.9307  (±0.1981)
+  k-NN          0.7143     1.2712     1.6579  (±0.1665)
+  Hybrid_3      0.8866     0.6031     0.9025  (±0.1971)
+  Hybrid_4      0.8882     0.5839     0.8898  (±0.1962)
+  Hybrid_5      0.8882     0.5810     0.8952  (±0.1946)
+  Hybrid_6      0.8913     0.5864     0.8930  (±0.1811)
+
+  Best model : RF  (CV R2 = 0.8989  ± 0.1873)
+
+=================================================================
+COMPARISON - Single split R2 (STEP 5) vs CV R2 (STEP 7)
+A small difference means the model is stable and trustworthy
+=================================================================
+
+  Hourly GHI
+  Model         Step 5 R2    Step 7 CV R2   Difference
+  ----------  -----------  --------------  -----------
+  LR               0.8065        0.8319       0.0254  cv is ok.
+  DT               0.8792        0.9019       0.0227  cv is ok.
+  RF               0.9514        0.9447       0.0067  cv is ok.
+  GBM              0.9453        0.9386       0.0067  cv is ok.
+  HistGBRT         0.9573        0.9472       0.0101  cv is ok.
+  XGBoost          0.9529        0.9479       0.0050  cv is ok.
+  k-NN             0.8837        0.8939       0.0102  cv is ok.
+  Hybrid_3         0.9459        0.9433       0.0026  cv is ok.
+  Hybrid_4         0.9533        0.9466       0.0067  cv is ok.
+  Hybrid_5         0.9572        0.9486       0.0086  cv is ok.
+  Hybrid_6         0.9582        0.9493       0.0089  cv is ok.
+
+  Hourly DNI
+  Model         Step 5 R2    Step 7 CV R2   Difference
+  ----------  -----------  --------------  -----------
+  LR               0.7909        0.7804       0.0105  cv is ok.
+  DT               0.8880        0.8575       0.0305  cv is ok.
+  RF               0.9339        0.9212       0.0127  cv is ok.
+  GBM              0.9340        0.9126       0.0214  cv is ok.
+  HistGBRT         0.9348        0.9233       0.0115  cv is ok.
+  XGBoost          0.9276        0.9180       0.0096  cv is ok.
+  k-NN             0.8969        0.8781       0.0188  cv is ok.
+  Hybrid_3         0.9384        0.9159       0.0225  cv is ok.
+  Hybrid_4         0.9375        0.9205       0.0170  cv is ok.
+  Hybrid_5         0.9375        0.9214       0.0161  cv is ok.
+  Hybrid_6         0.9383        0.9223       0.0160  cv is ok.
+
+  Daily GHI
+  Model         Step 5 R2    Step 7 CV R2   Difference
+  ----------  -----------  --------------  -----------
+  LR               0.2491        0.4513       0.2022  cv is not ok.check.
+  DT               0.4857        0.8228       0.3371  cv is not ok.check.
+  RF               0.9528        0.8620       0.0908  cv is not ok.check.
+  GBM              0.9500        0.8621       0.0879  cv is not ok.check.
+  HistGBRT         0.9163        0.8405       0.0758  cv is not ok.check.
+  XGBoost          0.8404        0.8265       0.0139  cv is ok.
+  k-NN             0.6342        0.7434       0.1092  cv is not ok.check.
+  Hybrid_3         0.9174        0.8542       0.0632  cv is not ok.check.
+  Hybrid_4         0.9531        0.8535       0.0996  cv is not ok.check.
+  Hybrid_5         0.9272        0.8518       0.0754  cv is not ok.check.
+  Hybrid_6         0.9272        0.8514       0.0758  cv is not ok.check.
+
+  Daily DNI
+  Model         Step 5 R2    Step 7 CV R2   Difference
+  ----------  -----------  --------------  -----------
+  LR               0.2443        0.5203       0.2760  cv is not ok.check.
+  DT               0.9238        0.8731       0.0507  cv is not ok.check.
+  RF               0.9607        0.8989       0.0618  cv is not ok.check.
+  GBM              0.9665        0.8920       0.0745  cv is not ok.check.
+  HistGBRT         0.9600        0.8984       0.0616  cv is not ok.check.
+  XGBoost          0.9535        0.8762       0.0773  cv is not ok.check.
+  k-NN             0.5466        0.7143       0.1677  cv is not ok.check.
+  Hybrid_3         0.9554        0.8866       0.0688  cv is not ok.check.
+  Hybrid_4         0.9570        0.8882       0.0688  cv is not ok.check.
+  Hybrid_5         0.9555        0.8882       0.0673  cv is not ok.check.
+  Hybrid_6         0.9563        0.8913       0.0650  cv is not ok.check.
+
+====================================================================================================================
+STEP 6.5 - WIDE COMPARISON TABLE (R2 vs CV-R2 for all experiments)
+====================================================================================================================
+  Model          R2_h_GHI  CV_R2_h_GHI     R2_h_DNI  CV_R2_h_DNI     R2_d_GHI  CV_R2_d_GHI     R2_d_DNI  CV_R2_d_DNI
+  ------------------------------------------------------------------------------------------------------------------
+  LR               0.8065       0.8319       0.7909       0.7804       0.2491       0.4513       0.2443       0.5203
+  DT               0.8792       0.9019       0.8880       0.8575       0.4857       0.8228       0.9238       0.8731
+  RF               0.9514       0.9447       0.9339       0.9212       0.9528       0.8620       0.9607       0.8989
+  GBM              0.9453       0.9386       0.9340       0.9126       0.9500       0.8621       0.9665       0.8920
+  HistGBRT         0.9573       0.9472       0.9348       0.9233       0.9163       0.8405       0.9600       0.8984
+  XGBoost          0.9529       0.9479       0.9276       0.9180       0.8404       0.8265       0.9535       0.8762
+  k-NN             0.8837       0.8939       0.8969       0.8781       0.6342       0.7434       0.5466       0.7143
+  Hybrid_3         0.9459       0.9433       0.9384       0.9159       0.9174       0.8542       0.9554       0.8866
+  Hybrid_4         0.9533       0.9466       0.9375       0.9205       0.9531       0.8535       0.9570       0.8882
+  Hybrid_5         0.9572       0.9486       0.9375       0.9214       0.9272       0.8518       0.9555       0.8882
+  Hybrid_6         0.9582       0.9493       0.9383       0.9223       0.9272       0.8514       0.9563       0.8913
+  cv_results dictionary holds all cross-validation scores.
+
+==================================================
+STEP 6 ends
+==================================================
+
+
+==================================================
+Step 7 starts
+==================================================
+
+
+Hourly correlation matrix shape: (17, 17)
+
+Hourly Pearson correlation with the targets:
+              GHI   DNI
+T            0.33  0.08
+W           -0.05 -0.11
+delta        0.26  0.09
+z           -0.77 -0.41
+P            0.11  0.20
+H           -0.69 -0.68
+CloudType_0  0.39  0.71
+CloudType_2  0.04 -0.03
+CloudType_3 -0.14 -0.24
+CloudType_4 -0.08 -0.11
+CloudType_5 -0.06 -0.08
+CloudType_6 -0.19 -0.27
+CloudType_7 -0.16 -0.34
+CloudType_8  0.01 -0.08
+CloudType_9 -0.15 -0.14
+GHI          1.00  0.81
+DNI          0.81  1.00
+Saved: outputs/plots/Step_7_correlation_hourly.png
+
+Daily correlation matrix shape: (8, 8)
+
+Daily Pearson correlation with the targets:
+        GHI   DNI
+T_avg  0.10 -0.18
+W_avg -0.10 -0.11
+delta  0.43  0.10
+P_avg  0.13  0.20
+H_avg -0.55 -0.56
+KT     0.71  0.80
+GHI    1.00  0.88
+DNI    0.88  1.00
+Saved: outputs/plots/Step_7_correlation_daily.png
+
+
+==================================================
+Step 7 finished
+==================================================
+
+
+==================================================
+Step 8 starts
+==================================================
+
+Computing SHAP values for the best model of each experiment...
+
+
+Experiment: Hourly GHI  ->  Best model: Hybrid_6 (R2 = 0.9582)
+SHAP table for this experiment:
+
+
+  Hourly GHI - features ranked by mean |SHAP|:
+  Feature                        Mean |SHAP|
+  ----------------------------  ------------
+  Solar Zenith Angle (z)            175.1572
+  Cloud Type (0-9)                   91.4099
+  Humidity (H)                       47.1476
+  Temperature (T)                    18.0235
+  Wind Speed (W)                      7.9375
+  Declination Angle (delta)           7.6790
+  Pressure (P)                        3.3420
+
+
+
+Experiment: Hourly DNI  ->  Best model: Hybrid_3 (R2 = 0.9384)
+SHAP table for this experiment:
+
+
+  Hourly DNI - features ranked by mean |SHAP|:
+  Feature                        Mean |SHAP|
+  ----------------------------  ------------
+  Cloud Type (0-9)                  219.7869
+  Solar Zenith Angle (z)            107.2113
+  Humidity (H)                       75.4060
+  Declination Angle (delta)          23.4866
+  Temperature (T)                    13.6890
+  Wind Speed (W)                     13.0632
+  Pressure (P)                        5.8364
+
+
+
+Experiment: Daily GHI  ->  Best model: Hybrid_4 (R2 = 0.9531)
+SHAP table for this experiment:
+
+
+  Daily GHI - features ranked by mean |SHAP|:
+  Feature                        Mean |SHAP|
+  ----------------------------  ------------
+  Clearness Index (KT)                1.3115
+  Declination Angle (delta)           0.6171
+  Avg Humidity                        0.1500
+  Avg Temperature                     0.0298
+  Avg Wind Speed                      0.0168
+  Avg Pressure                        0.0105
+
+
+
+Experiment: Daily DNI  ->  Best model: GBM (R2 = 0.9665)
+SHAP table for this experiment:
+
+
+  Daily DNI - features ranked by mean |SHAP|:
+  Feature                        Mean |SHAP|
+  ----------------------------  ------------
+  Clearness Index (KT)                2.7644
+  Declination Angle (delta)           0.1689
+  Avg Humidity                        0.1523
+  Avg Temperature                     0.0741
+  Avg Wind Speed                      0.0445
+  Avg Pressure                        0.0444
+
+
+ANALYSIS: Key findings from your SHAP:
+
+Hybrid_6:
+  Hourly GHI   - most important feature : Solar Zenith Angle (z)
+
+Hybrid_3:
+  Hourly DNI   - most important feature : Cloud Type (0-9)
+
+Hybrid_4:
+  Daily GHI    - most important feature : Clearness Index (KT)
+
+GBM:
+  Daily DNI    - most important feature : Clearness Index (KT)
+
+==================================================
+Step 8 finished
+==================================================
+
+
+==================================================
+Step 9 - CONVERT TXT TO MD 
+==================================================
+
+Report is saved to 'output.txt' and 'report.md'.
+
+==================================================
+Step 9 - ENDS 
+==================================================
+
+
+==================================================
+Step 10 - CONVERT MD TO HTML 
+==================================================
+
+HTML report saved to 'outputs/reports/Report_NewOrleans_web.html'.
+
+==================================================
+Step 10 - ENDS 
+==================================================
+

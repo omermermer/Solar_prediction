@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Radiation Workflow</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: linear-gradient(90deg, #c0d70f 0%, #cecfc7 100%);
+      color: #1f2937;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    p {
+      text-align: center;
+      color: #475569;
+      margin-bottom: 24px;
+    }
+
+    .layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 8px;
+      width: 280px;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #dbe3ec;
+      border-radius: 12px;
+      padding: 16px 18px;
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .card.active {
+      border: 3px solid #0f766e;
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #0f766e;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .details {
+      margin: 0;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #fdfcf3 0%, #dbe63e 100%);
+      border: 1px solid #dbe3ec;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      overflow: visible;
+      align-self: flex-start;
+      flex: 1 1 auto;
+      min-width: 0;
+      transition: margin-top 0.2s ease;
+    }
+
+    .details.hidden {
+      display: none;
+    }
+
+    .details h4 {
+      margin: 0 0 8px;
+      color: #0f172a;
+    }
+
+    .details p {
+      text-align: left;
+      margin: 0;
+      color: #334155;
+    }
+
+    .details .detail-item {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .details .detail-item:first-of-type {
+      margin-top: 8px;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .details .subcaption {
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .details .detail-text {
+      line-height: 1.5;
+    }
+
+    /* New subdetail boxes */
+    .subdetails {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .subdetail-box {
+      background: #f8fafc;
+      border: 1px solid #8ec5bc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-height: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .code-box {
+      margin: 10px 0 0;
+      padding: 8px 10px;
+      background: linear-gradient(135deg, #6f5b8a 0%, #4a4f5a 100%);
+      color: #f8fafc;
+      border-radius: 8px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      width: 48%;
+      text-align: left;
+    }
+
+    .quote-box {
+      margin: 10px 0 0;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, #dff7f4 0%, #7ed6d0 100%);
+      border-left: 4px solid #0f766e;
+      border-radius: 8px;
+      color: #17433f;
+      font-style: italic;
+      font-size: 13px;
+      text-align: left;
+      width: 48%;
+      box-sizing: border-box;
+    }
+
+    .subdetail-caption {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .subdetail-text {
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .section {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: bold;
+      color: #475569;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .flow {
+        flex-direction: row;
+        overflow-x: auto;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Solar Radiation Prediction Workflow</h1>
+  <p>Visual flow of the selected code pipeline</p>
+
+  <div class="layout">
+    <div class="flow">
+      <div class="card active" data-title="1. Load Data"
+        data-description="Read the input CSV, inspect the columns and summary statistics, and identify missing or inconsistent values before modeling.">
+        <h3>1. Load Data</h3>
+        <ul>
+          <li>Read CSV file</li>
+          <li>Inspect columns and stats</li>
+          <li>Check missing values</li>
+        </ul>
+      </div>
+
+      <div class="card" data-title="2. Explore Data"
+        data-description="Visualize hourly GHI and DNI, compare weekly patterns, and inspect monthly averages to understand the data distribution.">
+        <h3>2. Explore Data</h3>
+        <ul>
+          <li>Visualize hourly GHI and DNI</li>
+          <li>Compare weekly patterns</li>
+          <li>Inspect monthly averages</li>
+        </ul>
+      </div>
+
+      <div class="card" data-title="3. Engineer Features"
+        data-description="Create meaningful features such as delta, cos_zenith, Ho_hourly, and daily KT values to improve the model input quality.">
+        <h3>3. Engineer Features</h3>
+        <ul>
+          <li>Compute delta</li>
+          <li>Compute cos_zenith and Ho_hourly</li>
+          <li>Create daily KT</li>
+        </ul>
+      </div>
+
+      <div class="card" data-title="4. Prepare Hourly Dataset"
+        data-description="Filter daytime hours, encode the cloud type, build the hourly feature matrix and target, and split the dataset for training and testing.">
+        <h3>4. Prepare Hourly Dataset</h3>
+        <ul>
+          <li>Filter daytime hours</li>
+          <li>One-hot encode Cloud Type</li>
+          <li>Build X and y</li>
+          <li>Split 70/30</li>
+        </ul>
+      </div>
+
+      <div class="card" data-title="5. Prepare Daily Dataset"
+        data-description="Aggregate the data to daily rows, convert Wh to kWh, create daily features, and split it into training and evaluation sets.">
+        <h3>5. Prepare Daily Dataset</h3>
+        <ul>
+          <li>Aggregate to daily rows</li>
+          <li>Convert Wh to kWh</li>
+          <li>Create daily features</li>
+          <li>Split 70/30</li>
+        </ul>
+      </div>
+
+      <div class="card" data-title="6. Train and Evaluate Models"
+        data-description="Train several regression models, compare R², MAE, and RMSE, and select the strongest performer for the final pipeline.">
+        <h3>6. Train and Evaluate Models</h3>
+        <ul>
+          <li>Run 9 regression models</li>
+          <li>Compare R², MAE, RMSE</li>
+          <li>Check best performer</li>
+        </ul>
+      </div>
+
+      <div class="card" data-title="7. Cross-Validation"
+        data-description="Validate the model with cross-validation, compare it against the initial split-based result, and confirm stability across folds.">
+        <h3>7. Cross-Validation</h3>
+        <ul>
+          <li>Run 10-fold CV</li>
+          <li>Compare split vs CV</li>
+          <li>Confirm model stability</li>
+        </ul>
+      </div>
+
+      <div class="card" data-title="SHAP Analysis for Feature Importance"
+        data-description="Analyze feature importance using SHAP values to understand the impact of each feature on the model predictions.">
+        <h3>8. SHAP Analysis</h3>
+        <ul>
+          <li>Compute SHAP values</li>
+          <li>Visualize feature importance</li>
+          <li>Interpret model decisions</li>
+        </ul>
+      </div>
+
+      <div class="card"
+        data-title="Detailed model evaluation with confusion matrice (Accuracy, Precision, Recall, F1-score)"
+        data-description="Evaluate the model using confusion matrices and metrics like accuracy, precision, recall, and F1-score to assess classification performance.">
+        <h3>9. Model Evaluation</h3>
+        <ul>
+          <li>Compute confusion matrix</li>
+          <li>Calculate accuracy, precision, recall, F1-score</li>
+          <li>Interpret evaluation results</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div id="detailsBox" class="details">
+      <h4 id="detailsTitle">1. Load Data</h4>
+      <div id="detailsContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const detailsBox = document.getElementById('detailsBox');
+    const detailsTitle = document.getElementById('detailsTitle');
+    const detailsContent = document.getElementById('detailsContent');
+
+    const updateDetails = (card) => {
+      const title = card.querySelector('h3').textContent;
+      const liTexts = Array.from(card.querySelectorAll('ul li')).map(li => li.textContent.trim());
+
+      const desc = card.dataset.description || '';
+
+      const descriptionMap = {
+        'Read CSV file': 'Use a CSV reader (e.g. pandas.read_csv) to load the file and inspect dtypes and sample rows.',
+        'Inspect columns and stats': 'Run dataframe.info() and describe() to review column types, ranges and basic statistics.',
+        'Check missing values': 'Check df.isnull().sum(), decide on imputation or dropping strategies for missing data.',
+
+        'Visualize hourly GHI and DNI': 'Plot hourly time series and distributions for GHI and DNI to spot anomalies and patterns.',
+        'Compare weekly patterns': 'Group by weekday to reveal weekly cycles and differences between weekdays and weekends.',
+        'Inspect monthly averages': 'Resample or group by month to compute monthly means and seasonal trends.',
+
+        'Compute delta': 'Calculate solar declination (delta) using the day-of-year sinusoidal formula for solar geometry.',
+        'Compute cos_zenith and Ho_hourly': 'Compute cosine of zenith angle and theoretical extraterrestrial irradiance (Ho) per hour.',
+        'Create daily KT': 'Compute clearness index KT = GHI_daily_kWh / Ho_daily_kWh and clip to realistic bounds.',
+
+        'Filter daytime hours': 'Select rows where local hour indicates sun above horizon (e.g. 6–18) to focus on daylight.',
+        'One-hot encode Cloud Type': 'Use pd.get_dummies to convert categorical cloud-type into numeric columns for models.',
+        'Build X and y': 'Assemble the feature matrix X from engineered features and set the target y (e.g. hourly GHI).',
+        'Split 70/30': 'Split data into training and test sets with train_test_split(test_size=0.3, random_state=42).',
+
+        'Aggregate to daily rows': 'Group hourly data by date and aggregate (sum for energy, mean for meteorological variables).',
+        'Convert Wh to kWh': 'Divide Wh totals by 1000 to convert to kWh for daily energy aggregates.',
+        'Create daily features': 'Derive daily-level features such as daily Ho, KT, and average meteorological values.',
+
+        'Run 9 regression models': 'Fit a variety of regressors (Linear, Ridge, Lasso, ElasticNet, RF, GB, SVR, KNN, ExtraTrees) to compare.',
+        'Compare R², MAE, RMSE': 'Compute R², MAE and RMSE on the test set to evaluate model accuracy and error.',
+        'Check best performer': 'Select the model with the best combination of high R² and low RMSE/MAE for final use.',
+
+        'Run 10-fold CV': 'Use KFold(n_splits=10, shuffle=True) and cross_validate to collect fold metrics.',
+        'Compare split vs CV': 'Compare single-split test results to CV means to assess overfitting or variance.',
+        'Confirm model stability': 'Check folds variance; low variance suggests stable performance across data splits.',
+
+        'Compute SHAP values': 'Use SHAP library to compute feature contributions for each prediction and visualize with summary plots.',
+        'Visualize feature importance': 'Generate SHAP summary plots to rank features by their average absolute contribution to model output.',
+        'Interpret model decisions': 'Analyze SHAP plots to understand which features drive predictions and how they influence the model behavior.',
+
+        'Compute confusion matrix': 'Use sklearn.metrics.confusion_matrix to compute the confusion matrix for classification results.',
+        'Calculate accuracy, precision, recall, F1-score': 'Use sklearn.metrics functions to calculate accuracy_score, precision_score, recall_score, and f1_score for model evaluation.',
+        'Interpret evaluation results': 'Analyze the confusion matrix and metrics to understand model performance, strengths, and weaknesses in classification tasks.'
+      };
+
+      const codeBoxMap = {
+        'Read CSV file': 'print("Reading CSV with pandas")\nprint(df.head())',
+        'Inspect columns and stats': 'print(df.info())\nprint(df.describe())',
+        'Check missing values': 'print(df.isnull().sum())',
+
+        'Visualize hourly GHI and DNI': 'plt.plot(hourly_df["GHI"])\nplt.show()',
+        'Compare weekly patterns': 'weekly = hourly_df.groupby("weekday").mean()\nprint(weekly)',
+        'Inspect monthly averages': 'monthly = hourly_df.resample("M").mean()\nprint(monthly)',
+
+        'Compute delta': 'delta = 23.45 * np.sin(np.radians(360 * (284 + doy) / 365))',
+        'Compute cos_zenith and Ho_hourly': 'cos_zenith = np.cos(np.radians(zenith))\nprint(Ho_hourly)',
+        'Create daily KT': 'KT = GHI_daily_kWh / Ho_daily_kWh\nprint(KT)',
+
+        'Filter daytime hours': 'daylight = df[df["hour"] >= 6] \nprint(daylight.head())',
+        'One-hot encode Cloud Type': 'X = pd.get_dummies(df, columns=["Cloud Type"])',
+        'Build X and y': 'X = features_df.drop("target", axis=1)\ny = features_df["target"]',
+        'Split 70/30': 'X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)',
+
+        'Aggregate to daily rows': 'daily = hourly.groupby("date").agg({"GHI": "sum"})',
+        'Convert Wh to kWh': 'daily["GHI_kWh"] = daily["GHI_Wh"] / 1000',
+        'Create daily features': 'daily["KT"] = daily["GHI_kWh"] / daily["Ho_daily"]',
+
+        'Run 9 regression models': 'models = [LinearRegression(), Ridge(), Lasso()]\nprint(models)',
+        'Compare R², MAE, RMSE': 'print(r2_score(y_test, y_pred))\nprint(mae_score(y_test, y_pred))',
+        'Check best performer': 'best_model = max(models, key=lambda m: r2_score(y_test, m.predict(X_test)))',
+
+        'Run 10-fold CV': 'cv = KFold(n_splits=10, shuffle=True, random_state=42)',
+        'Compare split vs CV': 'print(np.mean(cv_scores))\nprint(test_score)',
+        'Confirm model stability': 'print(cv_scores.std())',
+
+        'Compute SHAP values': 'shap_values = explainer.shap_values(X_test)',
+        'Visualize feature importance': 'shap.summary_plot(shap_values, X_test)',
+        'Interpret model decisions': 'print(shap_values[0][:5])',
+
+        'Compute confusion matrix': 'cm = confusion_matrix(y_true, y_pred)',
+        'Calculate accuracy, precision, recall, F1-score': 'accuracy = accuracy_score(y_true, y_pred)\nprecision = precision_score(y_true, y_pred)',
+        'Interpret evaluation results': 'print(classification_report(y_true, y_pred))'
+      };
+
+      const quoteBoxMap = {
+        'Read CSV file': '“The best model starts with clean, well-understood data.”',
+        'Inspect columns and stats': '“Understanding the input shape is half the battle.”',
+        'Check missing values': '“Missing data can distort the whole story.”',
+
+        'Visualize hourly GHI and DNI': '“Patterns become visible when the data is plotted.”',
+        'Compare weekly patterns': '“Weekly cycles often reveal hidden structure.”',
+        'Inspect monthly averages': '“Seasonality is easier to see when aggregated.”',
+
+        'Compute delta': '“Solar geometry turns time into measurable structure.”',
+        'Compute cos_zenith and Ho_hourly': '“Angles and irradiance define the physical basis.”',
+        'Create daily KT': '“The clearness index links weather to solar potential.”',
+
+        'Filter daytime hours': '“Useful solar features only exist when the sun is up.”',
+        'One-hot encode Cloud Type': '“Categorical variables become usable through encoding.”',
+        'Build X and y': '“A clean feature matrix makes learning possible.”',
+        'Split 70/30': '“A fair split helps evaluate generalization.”',
+
+        'Aggregate to daily rows': '“Daily summaries reduce noise and reveal trends.”',
+        'Convert Wh to kWh': '“Unit consistency keeps the analysis reliable.”',
+        'Create daily features': '“Better features often matter more than the model.”',
+
+        'Run 9 regression models': '“Comparing models reveals the strongest signal.”',
+        'Compare R², MAE, RMSE': '“Error metrics tell you what the model really learned.”',
+        'Check best performer': '“The best model is the one that generalizes well.”',
+
+        'Run 10-fold CV': '“Cross-validation measures stability, not just accuracy.”',
+        'Compare split vs CV': '“A split result and a CV result can tell different stories.”',
+        'Confirm model stability': '“Low variance across folds is a good sign.”',
+
+        'Compute SHAP values': '“SHAP makes feature influence interpretable.”',
+        'Visualize feature importance': '“The most important features are the ones that matter most.”',
+        'Interpret model decisions': '“Interpretability turns prediction into understanding.”',
+
+        'Compute confusion matrix': '“Confusion matrices reveal where predictions go wrong.”',
+        'Calculate accuracy, precision, recall, F1-score': '“Classification metrics capture different facets of success.”',
+        'Interpret evaluation results': '“Good evaluation means understanding the error, not just the score.”'
+      };
+
+      detailsTitle.textContent = title;
+      const flowRect = card.parentElement.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      detailsBox.style.marginTop = `${cardRect.top - flowRect.top}px`;
+
+      const boxes = [];
+      for (let i = 0; i < 5; i++) {
+        const rawCaption = liTexts[i] || '';
+        const captionText = rawCaption || 'Lorem ipsum';
+        const numberedCaption = `${i + 1}. ${captionText}`;
+
+        const mapped = rawCaption ? descriptionMap[rawCaption] : null;
+        const codeText = rawCaption ? (codeBoxMap[rawCaption] || 'print("example")') : 'print("example")';
+        const quoteText = rawCaption ? (quoteBoxMap[rawCaption] || 'Add your formula here') : 'Add your formula here';
+        let subText;
+        if (rawCaption) {
+          subText = mapped || (i === 0 ? (desc || 'Overview not available.') : `Notes: expand on "${rawCaption}".`);
+        } else {
+          subText = 'Lorem ipsum';
+        }
+
+        boxes.push(`
+          <div class="subdetail-box">
+            <div class="subdetail-caption">${numberedCaption}</div>
+            <div class="subdetail-text">${subText}</div>
+            <div style="display:flex; gap:10px; align-items:flex-start; margin-top:10px;">
+              <div class="code-box">${codeText}</div>
+              <div class="quote-box">${quoteText}</div>
+            </div>
+          </div>
+        `);
+      }
+
+      detailsContent.innerHTML = `<div class="subdetails">${boxes.join('')}</div>`;
+      detailsBox.classList.remove('hidden');
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        cards.forEach((item) => item.classList.remove('active'));
+        card.classList.add('active');
+        detailsBox.style.border = '3px solid #0f766e';
+        detailsBox.style.boxShadow = '0 0 0 4px rgba(15, 118, 110, 0.18)';
+        updateDetails(card);
+      });
+    });
+
+    updateDetails(document.querySelector('.card.active'));
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 8 — SHAP Pipeline Map</title>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+</script>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --surface: #ffffff;
+    --surface-2: #eee7d8;
+    --ink: #211c15;
+    --muted: #6c6150;
+    --hairline: #ddd3bd;
+    --accent: #c05f19;
+    --accent-soft: #f1ddc0;
+    --accent2: #2c5b62;
+    --accent2-soft: #dbe9e9;
+    --code-bg: #efe8d6;
+    --shadow: 0 1px 2px rgba(33, 28, 21, 0.06), 0 6px 20px rgba(33, 28, 21, 0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16130f;
+      --surface: #1e1a14;
+      --surface-2: #262019;
+      --ink: #ece5d5;
+      --muted: #a89a83;
+      --hairline: #362e23;
+      --accent: #e18a48;
+      --accent-soft: #3a2a18;
+      --accent2: #7cb9be;
+      --accent2-soft: #1f3436;
+      --code-bg: #241f18;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+  }
+
+  .kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    font-weight: 600;
+    margin: 0.35rem 0 0.5rem;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  .lede {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 42rem;
+    margin: 0 0 2.2rem;
+  }
+
+  h2 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 2.6rem 0 0.2rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tag.full { background: var(--accent-soft); color: var(--accent); }
+  .tag.simple { background: var(--accent2-soft); color: var(--accent2); }
+
+  .section-note {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0.2rem 0 1rem;
+    max-width: 40rem;
+  }
+
+  .diagram-frame {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 1.1rem 1rem;
+    overflow-x: auto;
+    margin-bottom: 0.5rem;
+  }
+
+  .mermaid { margin: 0; }
+
+  code, .inline-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--code-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 5px;
+  }
+
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.9rem;
+    margin: 1.4rem 0 0.5rem;
+  }
+
+  .legend-item {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+  }
+
+  .legend-item .num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .legend-item p {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .legend-item p code { font-size: 0.86em; }
+
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0 0.5rem;
+    font-size: 0.92rem;
+  }
+  table.compare th, table.compare td {
+    text-align: left;
+    padding: 0.55rem 0.7rem;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: top;
+  }
+  table.compare th {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  table.compare td.step-full { color: var(--accent); font-weight: 600; }
+  table.compare td.step-simple { color: var(--accent2); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--hairline);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker">main.py &middot; Step 8</div>
+  <h1>How Step 8 turns models into SHAP plots</h1>
+  <p class="lede">
+    Two independent paths compute and draw SHAP values from the same four experiments
+    (Hourly GHI, Hourly DNI, Daily GHI, Daily DNI). The full path (8.1&ndash;8.4) builds a
+    reusable store and produces the whole plot set. The simplified path (8.A) repeats the
+    SHAP calculation on its own and draws one bar chart. Neither reads the other's variables.
+  </p>
+
+  <h2><span class="tag full">STEP 8</span> Full pipeline</h2>
+  <p class="section-note">
+    One pass per experiment: compute SHAP for the winning model, cache it in
+    <code>shap_values_store</code>, then fan out into every plot type.
+  </p>
+  <div class="diagram-frame">
+<pre class="mermaid">
+flowchart TD
+    A["shap_experiments\n4 experiments: Hourly GHI / DNI, Daily GHI / DNI"] --> B["pick winning model\nmax R2 in all_results[exp]"]
+    B --> C["clone + fit model\non full X, y"]
+    C --> D["sample 300 rows\nX_full.sample(300)"]
+    D --> E{"tree-based model?\nRF / ET / GBM / HistGBRT / XGB / LGBM"}
+    E -- yes --> F["TreeExplainer\n.shap_values(sample)"]
+    E -- no --> G["Explainer(model.predict, bg=100)\n(sample).values"]
+    F --> H["shap_vals"]
+    G --> H
+    H --> I["unwrap single-item list\nold-SHAP compatibility"]
+    I --> J["group_onehot_shap\ncollapse CloudType_* into one 'Cloud Type'"]
+    J --> K["mean_abs = mean(|shap_vals|)"]
+    K --> L["store in shap_values_store[model][exp]\nmodel, explainer, shap_values, sample,\nmean_abs_shap, feature_cols, display"]
+    L --> M["print ranked table\nfeatures by mean |SHAP|"]
+    L --> N["8.4 bar plot\nshap.plots.bar"]
+    L --> O["8.4 beeswarm\nshap.summary_plot dot"]
+    L --> P{"daily experiment?"}
+    P -- yes --> Q["clearest + overcast day\nwaterfall & force plot"]
+    P -- yes --> R["30-day window around clearest\nstacked decision plot"]
+    P -- yes --> S["30-day window around clearest\nstacked force plot -> HTML"]
+    N --> T["final summary print\ntop feature per experiment"]
+    O --> T
+    Q --> T
+    R --> T
+    S --> T
+</pre>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="num">01</div><p><code>all_results</code> from Step 5 picks the winner &mdash; SHAP is only ever computed for the best model per experiment, never all nine.</p></div>
+    <div class="legend-item"><div class="num">02</div><p>300-row sample keeps SHAP fast; a fresh 100-row background sample is used only inside the non-tree branch.</p></div>
+    <div class="legend-item"><div class="num">03</div><p><code>group_onehot_shap</code> sums the ten <code>CloudType_*</code> SHAP columns into one, since SHAP values are additive.</p></div>
+    <div class="legend-item"><div class="num">04</div><p><code>shap_values_store</code> is the only handoff between 8.3 and everything after it &mdash; 8.4+ never recomputes SHAP.</p></div>
+  </div>
+
+  <h2><span class="tag simple">STEP 8.A</span> Simplified path</h2>
+  <p class="section-note">
+    Same winning-model lookup, same explainer branch &mdash; no Cloud Type grouping, no storage
+    dictionary, no waterfall / force / decision plots. One bar chart per experiment.
+  </p>
+  <div class="diagram-frame">
+<pre class="mermaid">
+flowchart TD
+    A2["shap_experiments\nsame 4 experiments"] --> B2["pick winning model\nsame lookup as Step 8"]
+    B2 --> C2["clone + fit model"]
+    C2 --> D2["sample 300 rows"]
+    D2 --> E2{"tree-based model?"}
+    E2 -- yes --> F2["TreeExplainer.shap_values"]
+    E2 -- no --> G2["Explainer(model.predict, bg=100)"]
+    F2 --> H2["shap_vals"]
+    G2 --> H2
+    H2 --> I2["mean_abs = mean(|shap_vals|)"]
+    I2 --> J2["print ranked table"]
+    J2 --> K2["shap.summary_plot(plot_type='bar')\nsave step8A_shap_bar_*.png"]
+</pre>
+  </div>
+
+  <div class="table-wrap">
+    <table class="compare">
+      <thead>
+        <tr><th>Aspect</th><th class="step-full">Step 8</th><th class="step-simple">Step 8.A</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cloud Type grouping</td><td>yes, one merged feature</td><td>no, ten <code>CloudType_*</code> columns stay separate</td></tr>
+        <tr><td>Results cached for reuse</td><td>yes &mdash; <code>shap_values_store</code></td><td>no &mdash; recomputed each run, nothing kept</td></tr>
+        <tr><td>Plots produced</td><td>bar, beeswarm, waterfall, force, 30-day decision, 30-day force (HTML)</td><td>bar only</td></tr>
+        <tr><td>Output files</td><td><code>shap_bar_*</code>, <code>shap_beeswarm_*</code>, <code>shap_waterfall_*</code>, <code>shap_force_*</code>, <code>shap_decision_*</code></td><td><code>step8A_shap_bar_*</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Both paths independently re-derive the same winning model per experiment from
+    <code>all_results</code> (Step 5). Nothing in Step 8.A reads <code>shap_values_store</code>,
+    and nothing in Step 8 reads Step 8.A's output.
+  </footer>
+</div>
+</body>
+</html>

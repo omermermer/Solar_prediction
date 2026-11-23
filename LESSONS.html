@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lessons Learned Log</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f1f5f9; /* Soft slate background */
+      color: #1e293b;
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .instruction {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 1rem;
+    }
+
+    /* Active Filter Indicator */
+    .filter-status {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      background-color: #e2e8f0;
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      color: #334155;
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: #2563eb;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+      font-size: 0.85rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 0.9rem;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: #475569;
+      font-weight: 600;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    /* Pastel Colors assigned strictly by Step Number */
+    tr[data-step="1"] { background-color: #e0f2fe; } /* Soft Sky Blue */
+    tr[data-step="2"] { background-color: #d1fae5; } /* Soft Mint Green */
+    tr[data-step="3"] { background-color: #fef3c7; } /* Soft Butter Yellow */
+    tr[data-step="4"] { background-color: #f3e8ff; } /* Soft Lavender */
+    tr[data-step="5"] { background-color: #ffe4e6; } /* Soft Rose Pink */
+    tr[data-step="7"] { background-color: #ede9fe; } /* Soft Violet */
+    tr[data-step="8"] { background-color: #ccfbf1; } /* Soft Teal */
+    tr[data-step="0"] { background-color: #f1f5f9; } /* Soft Slate (infra) */
+
+    /* Clickable row styling */
+    tr.log-row {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    tr.log-row:hover {
+      filter: brightness(0.96);
+    }
+
+    /* Step Badge Component */
+    .step-pill {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      color: #0f172a;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1rem;
+      padding: 0.6rem 0.9rem;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header-bar">
+      <h2>Lessons Learned Log</h2>
+      <div class="filter-status" id="filterStatus">
+        Showing only <strong id="activeStepText">Step 1</strong>
+        <button class="reset-btn" onclick="clearFilter()">Show All</button>
+      </div>
+    </div>
+    <div class="instruction">💡 Click on any row or step to filter the table by that Step Number.</div>
+
+    <div class="legend">
+      <div class="legend-item" onclick="filterByStep('0')"><span class="legend-swatch" style="background:#f1f5f9;"></span>Step 0 — Project Infrastructure (agents, repo setup)</div>
+      <div class="legend-item" onclick="filterByStep('3')"><span class="legend-swatch" style="background:#fef3c7;"></span>Step 3 — Filter Instantaneous Dataset (daytime hours, Cloud Type, 70/30 split)</div>
+      <div class="legend-item" onclick="filterByStep('5')"><span class="legend-swatch" style="background:#ffe4e6;"></span>Step 5 — ML Model Training (LR, DT, RF, ET, GBM, LGBM, XGBoost, k-NN, MLP)</div>
+      <div class="legend-item" onclick="filterByStep('8')"><span class="legend-swatch" style="background:#ccfbf1;"></span>Step 8 — Plots &amp; SHAP (heatmaps, bar, beeswarm, waterfall, force)</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>StepNo</th>
+          <th>Step</th>
+          <th>Issue</th>
+          <th>Cause</th>
+          <th>Fix</th>
+          <th>Lesson</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <tr class="log-row" data-step="3" onclick="filterByStep('3')">
+          <td>2026-07-18</td>
+          <td><span class="step-pill">3</span></td>
+          <td>Filter Instantaneous Dataset</td>
+          <td>Daytime filter (6–18) dropped bright afternoon hours and kept dark morning hours</td>
+          <td>Timestamps are UTC; New Orleans is UTC−6, so GHI&gt;0 falls in UTC 12–23 (peak UTC 18 = local noon)</td>
+          <td>Changed daytime filter to 11–23 and verified against actual GHI&gt;0 hours</td>
+          <td>Never assume the daytime window — confirm it against real GHI&gt;0 hours and the site's UTC offset for each new location.</td>
+        </tr>
+        <tr class="log-row" data-step="3" onclick="filterByStep('3')">
+          <td>2026-07-23</td>
+          <td><span class="step-pill">3</span></td>
+          <td>Filter Instantaneous Dataset</td>
+          <td>Cloud Type fed to models as a single ordinal number; SHAP masker later threw a dtype error</td>
+          <td>Cloud Type codes are unordered categories, and get_dummies' default bool output broke SHAP's np.isclose/isfinite checks</td>
+          <td>One-hot encoded Cloud Type with pd.get_dummies(...).astype(int); kept raw numeric column aside for summaries/grouping</td>
+          <td>Encode categorical codes as one-hot, cast to int (not bool) for SHAP, and keep the raw column for summary tables.</td>
+        </tr>
+        <tr class="log-row" data-step="5" onclick="filterByStep('5')">
+          <td>2026-07-16</td>
+          <td><span class="step-pill">5</span></td>
+          <td>ML Model Training</td>
+          <td>k-NN R² collapsed once the model was activated</td>
+          <td>KNeighborsRegressor uses raw distances, so unscaled features (temp 0–40 vs pressure 980–1000) dominated neighbor selection</td>
+          <td>Wrapped k-NN in a Pipeline with StandardScaler, same as MLP</td>
+          <td>Scale-sensitive models (k-NN, MLP) must sit inside a StandardScaler pipeline, never receive raw features.</td>
+        </tr>
+        <tr class="log-row" data-step="8" onclick="filterByStep('8')">
+          <td>2026-07-16</td>
+          <td><span class="step-pill">8</span></td>
+          <td>SHAP / Plots</td>
+          <td>k-NN raised "TypeError: not callable" inside the SHAP explainer</td>
+          <td>shap.Explainer only accepts bare objects for known model types (linear, tree); others need a callable</td>
+          <td>Passed model.predict instead of the model object: shap.Explainer(model.predict, sample)</td>
+          <td>For non-tree/non-linear models, always hand SHAP the .predict callable, not the estimator object.</td>
+        </tr>
+        <tr class="log-row" data-step="8" onclick="filterByStep('8')">
+          <td>2026-07-16</td>
+          <td><span class="step-pill">8</span></td>
+          <td>SHAP / Plots</td>
+          <td>SHAP loop was slow — the general explainer ran 9× per experiment</td>
+          <td>All nine models were explained even though only the best model per experiment is reported</td>
+          <td>Restructured the loop to explain only the Step-5 best model per experiment</td>
+          <td>Explain only the winning model per experiment; downstream bar/beeswarm/waterfall/force follow automatically and runtime drops sharply.</td>
+        </tr>
+        <tr class="log-row" data-step="8" onclick="filterByStep('8')">
+          <td>2026-07-23</td>
+          <td><span class="step-pill">8</span></td>
+          <td>SHAP / Plots</td>
+          <td>SHAP charts showed 10 separate CloudType_X bars instead of one Cloud Type</td>
+          <td>One-hot encoding split Cloud Type across many columns</td>
+          <td>Added group_onehot_shap() to sum the CloudType_* SHAP values per sample into one contribution (SHAP is additive)</td>
+          <td>SHAP values are additive — sum one-hot columns back into one feature after computing, not before, so every plot stays clean.</td>
+        </tr>
+        <tr class="log-row" data-step="8" onclick="filterByStep('8')">
+          <td>2026-07-28</td>
+          <td><span class="step-pill">8</span></td>
+          <td>SHAP / Plots</td>
+          <td>Whole run crashed: "RuntimeError: main thread is not in main loop" during heavy SHAP plotting</td>
+          <td>The interactive TkAgg matplotlib backend is unsafe when only saving PNGs (no windows opened)</td>
+          <td>Set matplotlib.use("Agg") before importing pyplot</td>
+          <td>When a script only saves figures, force the non-interactive Agg backend before pyplot import to avoid thread/GUI crashes.</td>
+        </tr>
+        <tr class="log-row" data-step="8" onclick="filterByStep('8')">
+          <td>2026-07-28</td>
+          <td><span class="step-pill">8</span></td>
+          <td>SHAP / Plots</td>
+          <td>"TreeExplainer.__call__() got an unexpected keyword argument 'silent'"; try/except retry crashed the same way</td>
+          <td>Both branches passed silent=True, but TreeExplainer accepts check_additivity, not silent (general Explainer is the reverse)</td>
+          <td>Replaced try/except with an is_tree flag: tree → check_additivity=False, non-tree → silent=True (fixed in 8.A.3 and 8.A.10)</td>
+          <td>The two explainers take different kwargs — branch on model type, don't rely on try/except to paper over API differences.</td>
+        </tr>
+        <tr class="log-row" data-step="0" onclick="filterByStep('0')">
+          <td>2026-07-15</td>
+          <td><span class="step-pill">0</span></td>
+          <td>Project Infrastructure</td>
+          <td>Subagents in the old agents/ folder were not recognized by Claude Code</td>
+          <td>Wrong location plus missing/incorrect frontmatter (no name: field)</td>
+          <td>Moved definitions to .claude/agents/ with proper name: frontmatter; archived the obsolete ones</td>
+          <td>Subagent files must live in .claude/agents/ with valid frontmatter including a name: field, or they are silently ignored.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    let activeFilter = null;
+
+    function filterByStep(stepNo) {
+      const rows = document.querySelectorAll('#tableBody tr');
+      const statusDiv = document.getElementById('filterStatus');
+      const activeText = document.getElementById('activeStepText');
+
+      // Toggle off if clicking the currently filtered step
+      if (activeFilter === stepNo) {
+        clearFilter();
+        return;
+      }
+
+      activeFilter = stepNo;
+      activeText.textContent = 'Step ' + stepNo;
+      statusDiv.style.display = 'inline-flex';
+
+      rows.forEach(row => {
+        if (row.getAttribute('data-step') === stepNo) {
+          row.style.display = 'table-row';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function clearFilter() {
+      activeFilter = null;
+      const rows = document.querySelectorAll('#tableBody tr');
+      const statusDiv = document.getElementById('filterStatus');
+
+      statusDiv.style.display = 'none';
+      rows.forEach(row => {
+        row.style.display = 'table-row';
+      });
+    }
+  </script>
+
+</body>
+</html>
