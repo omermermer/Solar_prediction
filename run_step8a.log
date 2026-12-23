@@ -1,1022 +1,0 @@
-Console output is being saved to: C:\Users\ahmet\Desktop\solar_radiation_framework_v13\outputs\logs\output.txt
-
-==================================================
-STEP 1 starts
-==================================================
-
-<class 'pandas.core.frame.DataFrame'>
-RangeIndex: 2580 entries, 0 to 2579
-Data columns (total 30 columns):
- #   Column                                       Non-Null Count  Dtype  
----  ------                                       --------------  -----  
- 0   Year                                         2580 non-null   int64  
- 1   Month                                        2580 non-null   int64  
- 2   Day                                          2580 non-null   int64  
- 3   Hour                                         2580 non-null   int64  
- 4   Minute                                       2580 non-null   int64  
- 5   Temperature                                  2580 non-null   float64
- 6   Alpha                                        2580 non-null   float64
- 7   Aerosol Optical Depth                        2580 non-null   float64
- 8   Asymmetry                                    2580 non-null   float64
- 9   Clearsky DHI                                 2580 non-null   int64  
- 10  Clearsky DNI                                 2580 non-null   int64  
- 11  Clearsky GHI                                 2580 non-null   int64  
- 12  Cloud Fill Flag                              2580 non-null   int64  
- 13  Cloud Type                                   2580 non-null   int64  
- 14  Dew Point                                    2580 non-null   float64
- 15  DHI                                          2580 non-null   int64  
- 16  DNI                                          2580 non-null   int64  
- 17  Fill Flag                                    2580 non-null   int64  
- 18  GHI                                          2580 non-null   int64  
- 19  Ozone                                        2580 non-null   float64
- 20  Relative Humidity                            2580 non-null   float64
- 21  Solar Zenith Angle                           2580 non-null   float64
- 22  SSA                                          2580 non-null   float64
- 23  Surface Albedo                               2580 non-null   float64
- 24  Pressure                                     2580 non-null   int64  
- 25  Precipitable Water                           2580 non-null   float64
- 26  Wind Direction                               2580 non-null   int64  
- 27  Wind Speed                                   2580 non-null   float64
- 28  Global Horizontal UV Irradiance (280-400nm)  2580 non-null   float64
- 29  Global Horizontal UV Irradiance (295-385nm)  2580 non-null   float64
-dtypes: float64(14), int64(16)
-memory usage: 604.8 KB
-See  nummber of rows and columns:
-Rows    : 2580    :one row per hour makes 8,760 rows per year  (365*24) 
-Columns   : 30    :number of measured  parameters(features)
-
-
-All column names:
-   1. Year
-   2. Month
-   3. Day
-   4. Hour
-   5. Minute
-   6. Temperature
-   7. Alpha
-   8. Aerosol Optical Depth
-   9. Asymmetry
-  10. Clearsky DHI
-  11. Clearsky DNI
-  12. Clearsky GHI
-  13. Cloud Fill Flag
-  14. Cloud Type
-  15. Dew Point
-  16. DHI
-  17. DNI
-  18. Fill Flag
-  19. GHI
-  20. Ozone
-  21. Relative Humidity
-  22. Solar Zenith Angle
-  23. SSA
-  24. Surface Albedo
-  25. Pressure
-  26. Precipitable Water
-  27. Wind Direction
-  28. Wind Speed
-  29. Global Horizontal UV Irradiance (280-400nm)
-  30. Global Horizontal UV Irradiance (295-385nm)
-
-Min-max-mean of the important columns:
-           GHI      DNI  Temperature  Relative Humidity  Pressure  Wind Speed  Solar Zenith Angle  Cloud Type
-count  2580.00  2580.00      2580.00            2580.00   2580.00     2580.00             2580.00     2580.00
-mean    164.60   184.22        15.43              83.58   1015.80        3.58               95.89        3.22
-std     253.03   313.97         5.38              15.85      5.92        1.66               40.30        3.30
-min       0.00     0.00        -3.10              32.39    999.00        0.30               20.68        0.00
-25%       0.00     0.00        12.00              73.32   1012.00        2.40               59.22        0.00
-50%       0.00     0.00        16.10              87.78   1016.00        3.30               94.59        3.00
-75%     268.00   246.75        19.40              98.20   1020.00        4.50              132.02        7.00
-max    1017.00  1019.00        25.60             100.00   1033.00       10.30              170.89        9.00
-
-Number of missing values per column:
-GHI                   0
-DNI                   0
-Temperature           0
-Relative Humidity     0
-Pressure              0
-Wind Speed            0
-Solar Zenith Angle    0
-Cloud Type            0
-
-
-Key column counts:
-                Category  Count
-         Numeric columns      8
-     Non-numeric columns      0
-All selected key columns      8
-
-
-Night time check on GHI and DNI:
-Daytime hours (GHI > 0)    : 1238
-Night-time hours (GHI=0)   : 1342
-Total hours                : 2580
-
-
-STEP 1 finished
-=======================================================
-
-
-5 sample datetime values are:
-0   2024-01-01 00:00:00
-1   2024-01-01 01:00:00
-2   2024-01-01 02:00:00
-3   2024-01-01 03:00:00
-4   2024-01-01 04:00:00
-
-
-Time-series plots use a single year only: 2024  (2580 hourly rows)
-
-C:\Users\ahmet\Desktop\solar_radiation_framework_v13\main.py:164: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
-  plt.show()
-
-==================================================
-STEP 1 finished.
-==================================================
-
-
-==================================================
-STEP 2 starts. New features are calculated and plotted
-==================================================
-
-Calculate Delta: delta = 23.45 * sin( (360/365) * (284 + n) )
-  Minimum value : -23.01°  (around Dec 21)
-  Maximum value : 10.51°  (around Jun 21)
-  Value on Jan 1: -23.01°
-
-Calculating cos(zenith) and Ho_hourly for each hour:
-KT close to 1 means:     Very clear sky or little cloud  
-KT close to 0 means:      Heavily overcast, most sunlight blocked
-
-
-KT calculation formulas: 
-+-----------+--------------------------------------------------------------------+-----------------------------------------------------+
-| No        | Formula                                                            | Expalanation                                        |
-+===========+====================================================================+=====================================================+
-| Formula 1 | Gsc = 1367                                                         | solar constant in W/m2                              |
-+-----------+--------------------------------------------------------------------+-----------------------------------------------------+
-| Formula 2 | cos(zenith) = cos(Solar Zenith Angle)                              | angle penalty for low sun                           |
-+-----------+--------------------------------------------------------------------+-----------------------------------------------------+
-| Formula 3 | Ho_hourly   = Gsc * (1 + 0.033 * cos(360 * n / 365)) * cos(zenith) | # Hourly extraterrestrial irradiance (W/m2)         |
-+-----------+--------------------------------------------------------------------+-----------------------------------------------------+
-| Formula 4 | GHI_daily_Wh  = sum(GHI)                                           | Hourly GHI summed over 24 hours (Wh/m2)             |
-+-----------+--------------------------------------------------------------------+-----------------------------------------------------+
-| Formula 5 | Ho_daily_Wh   = sum(Ho_hourly)                                     | Hourly Ho summed over 24 hours (Wh/m2)              |
-+-----------+--------------------------------------------------------------------+-----------------------------------------------------+
-| Formula 6 | delta0 = first delta value of the day                              | Declination angle at the start of the day (degrees) |
-+-----------+--------------------------------------------------------------------+-----------------------------------------------------+
-| Formula 7 | KT = GHI_daily_kWh / Ho_daily_kWh                                  | Clearness index (dimensionless)                     |
-+-----------+--------------------------------------------------------------------+-----------------------------------------------------+
-
-Min-Max-Mean (KT) Values:
-  Number of days : 108
-  KT minimum     : 0.083  (heavily overcast day)
-  KT maximum     : 1.500  (very clear day)
-  KT annual mean : 0.515
-
-### Min-Max-Mean (KT) Values
-
-| Metric         |   Value | Condition / Context   |
-|----------------|---------|-----------------------|
-| Number of days | 108     | Total days processed  |
-| KT minimum     |   0.083 | Heavily overcast day  |
-| KT maximum     |   1.5   | Very clear day        |
-| KT annual mean |   0.515 | Yearly average        |
-
-Sample of calculated KT values of daily table (first 5 days):
- Year  Month  Day   delta  GHI_daily_kWh  Ho_daily_kWh    KT   delta
- 2024      1    1 -23.012          2.250         5.591 0.402 -23.012
- 2024      1    2 -22.931          3.704         5.606 0.661 -22.931
- 2024      1    3 -22.843          2.626         5.622 0.467 -22.843
- 2024      1    4 -22.748          4.155         5.639 0.737 -22.748
- 2024      1    5 -22.647          1.150         5.658 0.203 -22.647
-
-
-New Columns and DataFrames after New Feature calculations: 
-  Two new columns added to hourly  df       : delta, day_of_year, cos_zenith, Ho_hourly
-  One new dataframe produced                : daily0  (108 rows, one per day across all years)
-  Daily0 data frame is produced. It contains  : GHI_daily_kWh, Ho_daily_kWh, KT, delta
-
-C:\Users\ahmet\Desktop\solar_radiation_framework_v13\main.py:365: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
-  plt.show()
-
-==================================================
-STEP 2  finished
-==================================================
-
-
-All HOURLY columns in (df) df:
-   1. Year
-   2. Month
-   3. Day
-   4. Hour
-   5. Minute
-   6. Temperature
-   7. Alpha
-   8. Aerosol Optical Depth
-   9. Asymmetry
-  10. Clearsky DHI
-  11. Clearsky DNI
-  12. Clearsky GHI
-  13. Cloud Fill Flag
-  14. Cloud Type
-  15. Dew Point
-  16. DHI
-  17. DNI
-  18. Fill Flag
-  19. GHI
-  20. Ozone
-  21. Relative Humidity
-  22. Solar Zenith Angle
-  23. SSA
-  24. Surface Albedo
-  25. Pressure
-  26. Precipitable Water
-  27. Wind Direction
-  28. Wind Speed
-  29. Global Horizontal UV Irradiance (280-400nm)
-  30. Global Horizontal UV Irradiance (295-385nm)
-  31. datetime
-  32. day_of_year
-  33. delta
-  34. cos_zenith
-  35. Ho_hourly
-
-
-All DAILY columns in (daily0) df:
-   1. Year
-   2. Month
-   3. Day
-   4. GHI_daily_Wh
-   5. Ho_daily_Wh
-   6. delta
-   7. GHI_daily_kWh
-   8. Ho_daily_kWh
-   9. KT
-  10. date
-
-
-==================================================
-STEP 3 starts
-==================================================
-
-sunrise:  11
-sunset : 23
-Hourly Dataset Preparation: 
-Total hourly rows        : 2580
-Daytime rows (11-23)      : 1392
-Night rows removed       : 1188
-
-## Observe daytime hours for GHI and DNI :
-    Year  Month  Day  Hour  GHI  DNI
-11  2024      1    1    11    0    0
-12  2024      1    1    12    0    0
-13  2024      1    1    13   70  350
-14  2024      1    1    14  208  359
-15  2024      1    1    15  231   52
-16  2024      1    1    16  258   22
-17  2024      1    1    17  335   63
-18  2024      1    1    18  291   32
-19  2024      1    1    19  347  144
-20  2024      1    1    20  243  126
-21  2024      1    1    21  190  226
-22  2024      1    1    22   77  271
-23  2024      1    1    23    0    0
-35  2024      1    2    11    0    0
-36  2024      1    2    12    0    0
-37  2024      1    2    13   64  216
-38  2024      1    2    14  266  718
-39  2024      1    2    15  437  806
-40  2024      1    2    16  539  762
-41  2024      1    2    17  646  932
-42  2024      1    2    18  551  594
-43  2024      1    2    19  464  468
-44  2024      1    2    20  400  558
-45  2024      1    2    21  263  574
-46  2024      1    2    22   74  153
-['CloudType_0', 'CloudType_2', 'CloudType_3', 'CloudType_4', 'CloudType_5', 'CloudType_6', 'CloudType_7', 'CloudType_8', 'CloudType_9']
-      Year  Month  Day  ...  CloudType_7  CloudType_8  CloudType_9
-11    2024      1    1  ...            0            0            0
-12    2024      1    1  ...            0            0            0
-13    2024      1    1  ...            0            0            0
-14    2024      1    1  ...            0            0            0
-15    2024      1    1  ...            0            0            0
-...    ...    ...  ...  ...          ...          ...          ...
-2564  2024      4   16  ...            1            0            0
-2565  2024      4   16  ...            1            0            0
-2566  2024      4   16  ...            1            0            0
-2567  2024      4   16  ...            1            0            0
-2579  2024      4   17  ...            1            0            0
-
-[1392 rows x 44 columns]
-## All feature columns (15 total):
-   1. Temperature
-
-   2. Wind Speed
-
-   3. delta
-
-   4. Solar Zenith Angle
-
-   5. Pressure
-
-   6. Relative Humidity
-
-   7. CloudType_0
-
-   8. CloudType_2
-
-   9. CloudType_3
-
-  10. CloudType_4
-
-  11. CloudType_5
-
-  12. CloudType_6
-
-  13. CloudType_7
-
-  14. CloudType_8
-
-  15. CloudType_9
-
-## All target columns (2 total):
-  1. GHI (target for GHI model)
-  2. DNI (target for DNI model)
-
-
-Summary statistics for daytime dataframe (min / mean / max):
-         T     W  delta      z       P      H  Cloud Type     GHI     DNI
-min   -3.1   0.3  -23.0   20.7   999.0   32.4         0.0     0.0     0.0
-mean  16.6   3.6   -9.1   63.9  1015.9   77.2         3.3   305.1   341.4
-max   25.6  10.3   10.5  108.6  1033.0  100.0         9.0  1017.0  1019.0
-
-Number of sets after split (80% train / 20% test):
-  GHI - Training rows : 1113
-  GHI - Testing rows  : 279
-  DNI - Training rows : 1113
-  DNI - Testing rows  : 279
-
- Split preparation is done. Ready for model training
-
-  New variables that are filled with %80/%20 train/test data:
-  GHI variables:   X_ghi_train, X_ghi_test, y_ghi_train, y_ghi_test
-  DNI variables:   X_dni_train, X_dni_test, y_dni_train, y_dni_test
-  Feature X matrix shape : (1392, 15)   
-
-
-Dataset summary table:
-              Metric               Value
-   Total hourly rows                2580
-Daytime rows (11-23)                1392
-  Night rows removed                1188
-     Feature columns                  15
-      GHI train rows                1113
-       GHI test rows                 279
-      DNI train rows                1113
-       DNI test rows                 279
-Feature matrix shape 1392 rows x 15 cols
-
-==================================================
-###STEP 3  finished.
-==================================================
-
-
-
-==================================================
-STEP 4  starts
-==================================================
-
-Hourly to Daily Aggregation Procedure:
-Preview of df (first 50 rows) before daily aggregation - checking night values are present:
-    Year  Month  Day  Hour  GHI  DNI
-0   2024      1    1     0    0    0
-1   2024      1    1     1    0    0
-2   2024      1    1     2    0    0
-3   2024      1    1     3    0    0
-4   2024      1    1     4    0    0
-5   2024      1    1     5    0    0
-6   2024      1    1     6    0    0
-7   2024      1    1     7    0    0
-8   2024      1    1     8    0    0
-9   2024      1    1     9    0    0
-10  2024      1    1    10    0    0
-11  2024      1    1    11    0    0
-12  2024      1    1    12    0    0
-13  2024      1    1    13   70  350
-14  2024      1    1    14  208  359
-15  2024      1    1    15  231   52
-16  2024      1    1    16  258   22
-17  2024      1    1    17  335   63
-18  2024      1    1    18  291   32
-19  2024      1    1    19  347  144
-20  2024      1    1    20  243  126
-21  2024      1    1    21  190  226
-22  2024      1    1    22   77  271
-23  2024      1    1    23    0    0
-24  2024      1    2     0    0    0
-25  2024      1    2     1    0    0
-26  2024      1    2     2    0    0
-27  2024      1    2     3    0    0
-28  2024      1    2     4    0    0
-29  2024      1    2     5    0    0
-30  2024      1    2     6    0    0
-31  2024      1    2     7    0    0
-32  2024      1    2     8    0    0
-33  2024      1    2     9    0    0
-34  2024      1    2    10    0    0
-35  2024      1    2    11    0    0
-36  2024      1    2    12    0    0
-37  2024      1    2    13   64  216
-38  2024      1    2    14  266  718
-39  2024      1    2    15  437  806
-40  2024      1    2    16  539  762
-41  2024      1    2    17  646  932
-42  2024      1    2    18  551  594
-43  2024      1    2    19  464  468
-44  2024      1    2    20  400  558
-45  2024      1    2    21  263  574
-46  2024      1    2    22   74  153
-47  2024      1    2    23    0    0
-48  2024      1    3     0    0    0
-49  2024      1    3     1    0    0
-
-GHI & DNI         :       Summed (total energy) 
-Temperature & Wind:       Averaged  
-Properties of prepared daily dataset: 
-Total days in dataset : 108     (one row per day)
-All column names in DAILY data frame (daily):
-   1. Year
-   2. Month
-   3. Day
-   4. GHI_daily_Wh
-   5. DNI_daily_Wh
-   6. Ho_daily_Wh
-   7. delta
-   8. T_avg
-   9. W_avg
-  10. P_avg
-  11. H_avg
-
-List column names for daily model:
-  1. T_avg
-  2. W_avg
-  3. delta
-  4. P_avg
-  5. H_avg
-  6. KT
-List column names for daily model:
-  1. GHI_daily_kWh (target for GHI model)
-  2. DNI_daily_kWh (target for DNI model)
-Summary statistics for daily dataframe (min / mean / max):
-      T_avg  W_avg  delta    P_avg  H_avg    KT   GHI    DNI
-min    0.20   1.39 -23.01   999.96  55.46  0.08  0.01   0.00
-mean  15.46   3.58  -8.91  1015.79  83.64  0.51  3.93   4.40
-max   23.01   8.38  10.51  1031.29  99.94  1.50  7.84  10.21
-
-
-Dataset split (80% train / 20% test):
-  GHI daily - Training days : 86
-  GHI daily - Testing days  : 22
-  DNI daily - Training days : 86
-  DNI daily - Testing days  : 22
-
-First 5 rows of the daily feature table:
- T_avg  W_avg   delta    P_avg  H_avg    KT  GHI_daily_kWh  DNI_daily_kWh
-12.750  1.892 -23.012 1020.667 90.614 0.402          2.250          1.645
- 8.912  4.196 -22.931 1023.583 73.240 0.661          3.704          5.781
- 9.379  4.483 -22.843 1017.583 86.743 0.467          2.626          3.071
- 8.579  2.921 -22.748 1020.125 84.723 0.737          4.155          8.191
-10.875  5.000 -22.647 1014.208 90.935 0.203          1.150          0.507
-
-Daily dataset summary table:
-              Metric             Value
-    Total daily rows               108
-     Feature columns                 6
-      GHI train days                86
-       GHI test days                22
-      DNI train days                86
-       DNI test days                22
-Feature matrix shape 108 rows x 6 cols
-
- Step 4 done. Ready for model training in Step 5.
- New variables (X_ghi_d_train, X_ghi_d_test etc.) added to memory for daily model training and testing:
-  Feature matrix shape : (108, 6)
-
-==================================================
-# STEP 4 finished
-==================================================
-
-
-==================================================
-STEP 5 starts
-==================================================
-
-Training all models on all four experiments: 
-
------------------------------------------------------------------
-  Experiment : Hourly GHI
-  Train rows : 1113    Test rows : 279
------------------------------------------------------------------
-  Model            R2       MAE         MSE      RMSE     MASE
-  ----------  -------  --------  ----------  --------  -------
-  LR           0.8065   95.5241  13980.2165  118.2380   0.3284
-  DT           0.8792   52.8387   8729.7133   93.4329   0.1817
-  RF           0.9514   37.0364   3510.7687   59.2517   0.1273
-  GBM          0.9453   42.6856   3956.1618   62.8980   0.1468
-  HistGBRT     0.9573   35.7045   3085.0718   55.5434   0.1228
-  XGBoost      0.9529   36.9961   3405.5754   58.3573   0.1272
-  k-NN         0.8837   65.7247   8403.7070   91.6717   0.2260
-  Hybrid_3     0.9459   41.9800   3908.5010   62.5180   0.1443
-  Hybrid_4     0.9533   37.4739   3375.5488   58.0995   0.1288
-  Hybrid_5     0.9572   35.4641   3093.5428   55.6196   0.1219
-  Hybrid_6     0.9582   34.9616   3021.5801   54.9689   0.1202
-
-  Best model for Hourly GHI : Hybrid_6  (R2 = 0.9582)
-
------------------------------------------------------------------
-  Experiment : Hourly DNI
-  Train rows : 1113    Test rows : 279
------------------------------------------------------------------
-  Model            R2       MAE         MSE      RMSE     MASE
-  ----------  -------  --------  ----------  --------  -------
-  LR           0.7909  134.7408  26768.5387  163.6109   0.3585
-  DT           0.8880   74.7240  14337.5986  119.7397   0.1988
-  RF           0.9339   63.5395   8458.6401   91.9709   0.1690
-  GBM          0.9340   67.4169   8448.9658   91.9183   0.1793
-  HistGBRT     0.9348   64.1951   8351.9773   91.3892   0.1708
-  XGBoost      0.9276   64.7243   9265.7949   96.2590   0.1722
-  k-NN         0.8969   80.5599  13192.0357  114.8566   0.2143
-  Hybrid_3     0.9384   62.4204   7879.9081   88.7688   0.1661
-  Hybrid_4     0.9375   61.6862   8004.4158   89.4674   0.1641
-  Hybrid_5     0.9375   60.7435   7997.9222   89.4311   0.1616
-  Hybrid_6     0.9383   60.5955   7894.4924   88.8510   0.1612
-
-  Best model for Hourly DNI : Hybrid_3  (R2 = 0.9384)
-
------------------------------------------------------------------
-  Experiment : Daily GHI
-  Train rows : 86    Test rows : 22
------------------------------------------------------------------
-  Model            R2       MAE         MSE      RMSE     MASE
-  ----------  -------  --------  ----------  --------  -------
-  LR           0.2491    1.0754      2.1114    1.4531      nan
-  DT           0.4857    0.5810      1.4463    1.2026      nan
-  RF           0.9528    0.2565      0.1328    0.3645      nan
-  GBM          0.9500    0.2074      0.1405    0.3749      nan
-  HistGBRT     0.9163    0.4066      0.2353    0.4851      nan
-  XGBoost      0.8404    0.3441      0.4488    0.6700      nan
-  k-NN         0.6342    0.7913      1.0286    1.0142      nan
-  Hybrid_3     0.9174    0.2495      0.2324    0.4820      nan
-  Hybrid_4     0.9531    0.2382      0.1318    0.3630      nan
-  Hybrid_5     0.9272    0.2696      0.2047    0.4525      nan
-  Hybrid_6     0.9272    0.2690      0.2048    0.4526      nan
-
-  Best model for Daily GHI : Hybrid_4  (R2 = 0.9531)
-
------------------------------------------------------------------
-  Experiment : Daily DNI
-  Train rows : 86    Test rows : 22
------------------------------------------------------------------
-  Model            R2       MAE         MSE      RMSE     MASE
-  ----------  -------  --------  ----------  --------  -------
-  LR           0.2443    2.0669      6.8983    2.6265      nan
-  DT           0.9238    0.5988      0.6952    0.8338      nan
-  RF           0.9607    0.4636      0.3589    0.5991      nan
-  GBM          0.9665    0.4604      0.3055    0.5527      nan
-  HistGBRT     0.9600    0.4723      0.3649    0.6040      nan
-  XGBoost      0.9535    0.5141      0.4241    0.6513      nan
-  k-NN         0.5466    1.6968      4.1387    2.0344      nan
-  Hybrid_3     0.9554    0.5387      0.4073    0.6382      nan
-  Hybrid_4     0.9570    0.5235      0.3927    0.6266      nan
-  Hybrid_5     0.9555    0.5282      0.4059    0.6371      nan
-  Hybrid_6     0.9563    0.5231      0.3992    0.6318      nan
-
-  Best model for Daily DNI : GBM  (R2 = 0.9665)
-HOURLY-ONLY METRICS TABLE (rows = models, columns = metric-target, GHI-h & DNI-h):
-   Model  R2-GHI-h  R2-DNI-h  MAE-GHI-h  MAE-DNI-h  MSE-GHI-h  MSE-DNI-h  RMSE-GHI-h  RMSE-DNI-h  MASE-GHI-h  MASE-DNI-h
-      LR     0.806     0.791     95.524    134.741  13980.216  26768.539     118.238     163.611       0.328       0.358
-      DT     0.879     0.888     52.839     74.724   8729.713  14337.599      93.433     119.740       0.182       0.199
-      RF     0.951     0.934     37.036     63.540   3510.769   8458.640      59.252      91.971       0.127       0.169
-     GBM     0.945     0.934     42.686     67.417   3956.162   8448.966      62.898      91.918       0.147       0.179
-HistGBRT     0.957     0.935     35.704     64.195   3085.072   8351.977      55.543      91.389       0.123       0.171
- XGBoost     0.953     0.928     36.996     64.724   3405.575   9265.795      58.357      96.259       0.127       0.172
-    k-NN     0.884     0.897     65.725     80.560   8403.707  13192.036      91.672     114.857       0.226       0.214
-Hybrid_3     0.946     0.938     41.980     62.420   3908.501   7879.908      62.518      88.769       0.144       0.166
-Hybrid_4     0.953     0.938     37.474     61.686   3375.549   8004.416      58.100      89.467       0.129       0.164
-Hybrid_5     0.957     0.938     35.464     60.744   3093.543   7997.922      55.620      89.431       0.122       0.162
-Hybrid_6     0.958     0.938     34.962     60.596   3021.580   7894.492      54.969      88.851       0.120       0.161
-DAILY-ONLY METRICS TABLE (rows = models, columns = metric-target, GHI-d & DNI-d):
-   Model  R2-GHI-d  R2-DNI-d  MAE-GHI-d  MAE-DNI-d  MSE-GHI-d  MSE-DNI-d  RMSE-GHI-d  RMSE-DNI-d  MASE-GHI-d  MASE-DNI-d
-      LR     0.249     0.244      1.075      2.067      2.111      6.898       1.453       2.626         NaN         NaN
-      DT     0.486     0.924      0.581      0.599      1.446      0.695       1.203       0.834         NaN         NaN
-      RF     0.953     0.961      0.256      0.464      0.133      0.359       0.364       0.599         NaN         NaN
-     GBM     0.950     0.966      0.207      0.460      0.140      0.306       0.375       0.553         NaN         NaN
-HistGBRT     0.916     0.960      0.407      0.472      0.235      0.365       0.485       0.604         NaN         NaN
- XGBoost     0.840     0.954      0.344      0.514      0.449      0.424       0.670       0.651         NaN         NaN
-    k-NN     0.634     0.547      0.791      1.697      1.029      4.139       1.014       2.034         NaN         NaN
-Hybrid_3     0.917     0.955      0.250      0.539      0.232      0.407       0.482       0.638         NaN         NaN
-Hybrid_4     0.953     0.957      0.238      0.524      0.132      0.393       0.363       0.627         NaN         NaN
-Hybrid_5     0.927     0.956      0.270      0.528      0.205      0.406       0.452       0.637         NaN         NaN
-Hybrid_6     0.927     0.956      0.269      0.523      0.205      0.399       0.453       0.632         NaN         NaN
-
-==================================================
-STEP 6 starts
-==================================================
-
-10-Fold Cross-Validation Results: 
-(Each score is the average across 10 independent folds)
-
------------------------------------------------------------------
-  Experiment : Hourly GHI   |   Total rows : 1392
-  Each fold  : ~139 rows for testing, ~1253 rows for training
------------------------------------------------------------------
-  Model          CV R2     CV MAE    CV RMSE
-  ----------  --------  ---------  ---------
-  LR            0.8319    90.0002   111.9828  (±0.0229)
-  DT            0.9019    51.4282    84.9115  (±0.0281)
-  RF            0.9447    39.3406    63.6369  (±0.0165)
-  GBM           0.9386    44.7183    67.2548  (±0.0157)
-  HistGBRT      0.9472    38.8825    62.1733  (±0.0167)
-  XGBoost       0.9479    38.5662    61.6291  (±0.0163)
-  k-NN          0.8939    64.6586    88.7260  (±0.0203)
-  Hybrid_3      0.9433    42.5140    64.7095  (±0.0135)
-  Hybrid_4      0.9466    40.2307    62.6940  (±0.0144)
-  Hybrid_5      0.9486    39.2313    61.4046  (±0.0147)
-  Hybrid_6      0.9493    38.9571    60.9712  (±0.0148)
-
-  Best model : Hybrid_6  (CV R2 = 0.9493  ± 0.0148)
-
------------------------------------------------------------------
-  Experiment : Hourly DNI   |   Total rows : 1392
-  Each fold  : ~139 rows for testing, ~1253 rows for training
------------------------------------------------------------------
-  Model          CV R2     CV MAE    CV RMSE
-  ----------  --------  ---------  ---------
-  LR            0.7804   137.2746   166.6517  (±0.0276)
-  DT            0.8575    82.0167   133.6316  (±0.0320)
-  RF            0.9212    66.0740    99.2978  (±0.0185)
-  GBM           0.9126    73.1343   104.4772  (±0.0220)
-  HistGBRT      0.9233    65.6223    97.8409  (±0.0195)
-  XGBoost       0.9180    66.9193   101.0963  (±0.0211)
-  k-NN          0.8781    84.4809   123.6382  (±0.0253)
-  Hybrid_3      0.9159    70.1139   102.4922  (±0.0210)
-  Hybrid_4      0.9205    65.7440    99.6256  (±0.0205)
-  Hybrid_5      0.9214    64.9861    99.0881  (±0.0203)
-  Hybrid_6      0.9223    64.4935    98.4770  (±0.0200)
-
-  Best model : HistGBRT  (CV R2 = 0.9233  ± 0.0195)
-
------------------------------------------------------------------
-  Experiment : Daily GHI   |   Total rows : 108
-  Each fold  : ~10 rows for testing, ~98 rows for training
------------------------------------------------------------------
-  Model          CV R2     CV MAE    CV RMSE
-  ----------  --------  ---------  ---------
-  LR            0.4513     0.7024     1.0948  (±0.9390)
-  DT            0.8228     0.4065     0.6237  (±0.3351)
-  RF            0.8620     0.3021     0.5152  (±0.3008)
-  GBM           0.8621     0.2618     0.4871  (±0.3274)
-  HistGBRT      0.8405     0.4262     0.6371  (±0.2619)
-  XGBoost       0.8265     0.3466     0.5855  (±0.3218)
-  k-NN          0.7434     0.5893     0.8461  (±0.2434)
-  Hybrid_3      0.8542     0.2856     0.5032  (±0.3481)
-  Hybrid_4      0.8535     0.2936     0.5065  (±0.3489)
-  Hybrid_5      0.8518     0.2954     0.5121  (±0.3457)
-  Hybrid_6      0.8514     0.2959     0.5136  (±0.3463)
-
-  Best model : GBM  (CV R2 = 0.8621  ± 0.3274)
-
------------------------------------------------------------------
-  Experiment : Daily DNI   |   Total rows : 108
-  Each fold  : ~10 rows for testing, ~98 rows for training
------------------------------------------------------------------
-  Model          CV R2     CV MAE    CV RMSE
-  ----------  --------  ---------  ---------
-  LR            0.5203     1.3644     1.9131  (±0.7147)
-  DT            0.8731     0.6827     0.9999  (±0.1872)
-  RF            0.8989     0.5164     0.8293  (±0.1873)
-  GBM           0.8920     0.5487     0.8699  (±0.1932)
-  HistGBRT      0.8984     0.6026     0.8947  (±0.1604)
-  XGBoost       0.8762     0.5911     0.9307  (±0.1981)
-  k-NN          0.7143     1.2712     1.6579  (±0.1665)
-  Hybrid_3      0.8866     0.6031     0.9025  (±0.1971)
-  Hybrid_4      0.8882     0.5839     0.8898  (±0.1962)
-  Hybrid_5      0.8882     0.5810     0.8952  (±0.1946)
-  Hybrid_6      0.8913     0.5864     0.8930  (±0.1811)
-
-  Best model : RF  (CV R2 = 0.8989  ± 0.1873)
-
-=================================================================
-COMPARISON - Single split R2 (STEP 5) vs CV R2 (STEP 7)
-A small difference means the model is stable and trustworthy
-=================================================================
-
-  Hourly GHI
-  Model         Step 5 R2    Step 7 CV R2   Difference
-  ----------  -----------  --------------  -----------
-  LR               0.8065        0.8319       0.0254  cv is ok.
-  DT               0.8792        0.9019       0.0227  cv is ok.
-  RF               0.9514        0.9447       0.0067  cv is ok.
-  GBM              0.9453        0.9386       0.0067  cv is ok.
-  HistGBRT         0.9573        0.9472       0.0101  cv is ok.
-  XGBoost          0.9529        0.9479       0.0050  cv is ok.
-  k-NN             0.8837        0.8939       0.0102  cv is ok.
-  Hybrid_3         0.9459        0.9433       0.0026  cv is ok.
-  Hybrid_4         0.9533        0.9466       0.0067  cv is ok.
-  Hybrid_5         0.9572        0.9486       0.0086  cv is ok.
-  Hybrid_6         0.9582        0.9493       0.0089  cv is ok.
-
-  Hourly DNI
-  Model         Step 5 R2    Step 7 CV R2   Difference
-  ----------  -----------  --------------  -----------
-  LR               0.7909        0.7804       0.0105  cv is ok.
-  DT               0.8880        0.8575       0.0305  cv is ok.
-  RF               0.9339        0.9212       0.0127  cv is ok.
-  GBM              0.9340        0.9126       0.0214  cv is ok.
-  HistGBRT         0.9348        0.9233       0.0115  cv is ok.
-  XGBoost          0.9276        0.9180       0.0096  cv is ok.
-  k-NN             0.8969        0.8781       0.0188  cv is ok.
-  Hybrid_3         0.9384        0.9159       0.0225  cv is ok.
-  Hybrid_4         0.9375        0.9205       0.0170  cv is ok.
-  Hybrid_5         0.9375        0.9214       0.0161  cv is ok.
-  Hybrid_6         0.9383        0.9223       0.0160  cv is ok.
-
-  Daily GHI
-  Model         Step 5 R2    Step 7 CV R2   Difference
-  ----------  -----------  --------------  -----------
-  LR               0.2491        0.4513       0.2022  cv is not ok.check.
-  DT               0.4857        0.8228       0.3371  cv is not ok.check.
-  RF               0.9528        0.8620       0.0908  cv is not ok.check.
-  GBM              0.9500        0.8621       0.0879  cv is not ok.check.
-  HistGBRT         0.9163        0.8405       0.0758  cv is not ok.check.
-  XGBoost          0.8404        0.8265       0.0139  cv is ok.
-  k-NN             0.6342        0.7434       0.1092  cv is not ok.check.
-  Hybrid_3         0.9174        0.8542       0.0632  cv is not ok.check.
-  Hybrid_4         0.9531        0.8535       0.0996  cv is not ok.check.
-  Hybrid_5         0.9272        0.8518       0.0754  cv is not ok.check.
-  Hybrid_6         0.9272        0.8514       0.0758  cv is not ok.check.
-
-  Daily DNI
-  Model         Step 5 R2    Step 7 CV R2   Difference
-  ----------  -----------  --------------  -----------
-  LR               0.2443        0.5203       0.2760  cv is not ok.check.
-  DT               0.9238        0.8731       0.0507  cv is not ok.check.
-  RF               0.9607        0.8989       0.0618  cv is not ok.check.
-  GBM              0.9665        0.8920       0.0745  cv is not ok.check.
-  HistGBRT         0.9600        0.8984       0.0616  cv is not ok.check.
-  XGBoost          0.9535        0.8762       0.0773  cv is not ok.check.
-  k-NN             0.5466        0.7143       0.1677  cv is not ok.check.
-  Hybrid_3         0.9554        0.8866       0.0688  cv is not ok.check.
-  Hybrid_4         0.9570        0.8882       0.0688  cv is not ok.check.
-  Hybrid_5         0.9555        0.8882       0.0673  cv is not ok.check.
-  Hybrid_6         0.9563        0.8913       0.0650  cv is not ok.check.
-
-====================================================================================================================
-STEP 6.5 - WIDE COMPARISON TABLE (R2 vs CV-R2 for all experiments)
-====================================================================================================================
-  Model          R2_h_GHI  CV_R2_h_GHI     R2_h_DNI  CV_R2_h_DNI     R2_d_GHI  CV_R2_d_GHI     R2_d_DNI  CV_R2_d_DNI
-  ------------------------------------------------------------------------------------------------------------------
-  LR               0.8065       0.8319       0.7909       0.7804       0.2491       0.4513       0.2443       0.5203
-  DT               0.8792       0.9019       0.8880       0.8575       0.4857       0.8228       0.9238       0.8731
-  RF               0.9514       0.9447       0.9339       0.9212       0.9528       0.8620       0.9607       0.8989
-  GBM              0.9453       0.9386       0.9340       0.9126       0.9500       0.8621       0.9665       0.8920
-  HistGBRT         0.9573       0.9472       0.9348       0.9233       0.9163       0.8405       0.9600       0.8984
-  XGBoost          0.9529       0.9479       0.9276       0.9180       0.8404       0.8265       0.9535       0.8762
-  k-NN             0.8837       0.8939       0.8969       0.8781       0.6342       0.7434       0.5466       0.7143
-  Hybrid_3         0.9459       0.9433       0.9384       0.9159       0.9174       0.8542       0.9554       0.8866
-  Hybrid_4         0.9533       0.9466       0.9375       0.9205       0.9531       0.8535       0.9570       0.8882
-  Hybrid_5         0.9572       0.9486       0.9375       0.9214       0.9272       0.8518       0.9555       0.8882
-  Hybrid_6         0.9582       0.9493       0.9383       0.9223       0.9272       0.8514       0.9563       0.8913
-  cv_results dictionary holds all cross-validation scores.
-
-==================================================
-STEP 6 ends
-==================================================
-
-
-==================================================
-Step 7 starts
-==================================================
-
-
-Hourly correlation matrix shape: (17, 17)
-
-Hourly Pearson correlation with the targets:
-              GHI   DNI
-T            0.33  0.08
-W           -0.05 -0.11
-delta        0.26  0.09
-z           -0.77 -0.41
-P            0.11  0.20
-H           -0.69 -0.68
-CloudType_0  0.39  0.71
-CloudType_2  0.04 -0.03
-CloudType_3 -0.14 -0.24
-CloudType_4 -0.08 -0.11
-CloudType_5 -0.06 -0.08
-CloudType_6 -0.19 -0.27
-CloudType_7 -0.16 -0.34
-CloudType_8  0.01 -0.08
-CloudType_9 -0.15 -0.14
-GHI          1.00  0.81
-DNI          0.81  1.00
-Saved: outputs/plots/Step_7_correlation_hourly.png
-
-Daily correlation matrix shape: (8, 8)
-
-Daily Pearson correlation with the targets:
-        GHI   DNI
-T_avg  0.10 -0.18
-W_avg -0.10 -0.11
-delta  0.43  0.10
-P_avg  0.13  0.20
-H_avg -0.55 -0.56
-KT     0.71  0.80
-GHI    1.00  0.88
-DNI    0.88  1.00
-Saved: outputs/plots/Step_7_correlation_daily.png
-
-
-==================================================
-Step 7 finished
-==================================================
-
-
-==================================================
-Step 8 starts
-==================================================
-
-Computing SHAP values for the best model of each experiment...
-
-
-Experiment: Hourly GHI  ->  Best model: Hybrid_6 (R2 = 0.9582)
-SHAP table for Hourly GHI experiment:
-
-  Hourly GHI - features ranked by mean |SHAP|:
-  Feature                        Mean |SHAP|
-  ----------------------------  ------------
-  Solar Zenith Angle (z)            175.3499
-  Cloud Type (0-9)                   91.6260
-  Humidity (H)                       46.8643
-  Temperature (T)                    18.0219
-  Wind Speed (W)                      7.9049
-  Declination Angle (delta)           7.6658
-  Pressure (P)                        3.3021
-
-
-
-Experiment: Hourly DNI  ->  Best model: Hybrid_3 (R2 = 0.9384)
-SHAP table for Hourly DNI experiment:
-
-  Hourly DNI - features ranked by mean |SHAP|:
-  Feature                        Mean |SHAP|
-  ----------------------------  ------------
-  Cloud Type (0-9)                  219.7141
-  Solar Zenith Angle (z)            107.3007
-  Humidity (H)                       75.2915
-  Declination Angle (delta)          23.4321
-  Temperature (T)                    13.6960
-  Wind Speed (W)                     13.0766
-  Pressure (P)                        5.8457
-
-
-
-Experiment: Daily GHI  ->  Best model: Hybrid_4 (R2 = 0.9531)
-SHAP table for Daily GHI experiment:
-
-  Daily GHI - features ranked by mean |SHAP|:
-  Feature                        Mean |SHAP|
-  ----------------------------  ------------
-  Clearness Index (KT)                1.3115
-  Declination Angle (delta)           0.6171
-  Avg Humidity                        0.1500
-  Avg Temperature                     0.0298
-  Avg Wind Speed                      0.0168
-  Avg Pressure                        0.0105
-
-
-
-Experiment: Daily DNI  ->  Best model: GBM (R2 = 0.9665)
-SHAP table for Daily DNI experiment:
-
-  Daily DNI - features ranked by mean |SHAP|:
-  Feature                        Mean |SHAP|
-  ----------------------------  ------------
-  Clearness Index (KT)                2.7644
-  Declination Angle (delta)           0.1689
-  Avg Humidity                        0.1523
-  Avg Temperature                     0.0741
-  Avg Wind Speed                      0.0445
-  Avg Pressure                        0.0444
-
-
-ANALYSIS: Key findings from your SHAP:
-
-Hybrid_6:
-  Hourly GHI   - most important feature : Solar Zenith Angle (z)
-
-Hybrid_3:
-  Hourly DNI   - most important feature : Cloud Type (0-9)
-
-Hybrid_4:
-  Daily GHI    - most important feature : Clearness Index (KT)
-
-GBM:
-  Daily DNI    - most important feature : Clearness Index (KT)
-
-==================================================
-Step 8 finished
-==================================================
-
-
-==================================================
-Step 8.A starts
-==================================================
-
-PermutationExplainer explainer:   2%|2         | 6/300 [00:00<?, ?it/s]PermutationExplainer explainer:   3%|2         | 8/300 [00:12<04:06,  1.18it/s]PermutationExplainer explainer:   3%|3         | 9/300 [00:14<06:18,  1.30s/it]PermutationExplainer explainer:   3%|3         | 10/300 [00:16<07:24,  1.53s/it]PermutationExplainer explainer:   4%|3         | 11/300 [00:18<07:52,  1.64s/it]PermutationExplainer explainer:   4%|4         | 12/300 [00:20<08:05,  1.68s/it]PermutationExplainer explainer:   4%|4         | 13/300 [00:21<08:17,  1.73s/it]PermutationExplainer explainer:   5%|4         | 14/300 [00:23<08:37,  1.81s/it]PermutationExplainer explainer:   5%|5         | 15/300 [00:25<08:49,  1.86s/it]PermutationExplainer explainer:   5%|5         | 16/300 [00:27<08:41,  1.84s/it]PermutationExplainer explainer:   6%|5         | 17/300 [00:29<09:00,  1.91s/it]PermutationExplainer explainer:   6%|6         | 18/300 [00:31<08:50,  1.88s/it]PermutationExplainer explainer:   6%|6         | 19/300 [00:33<08:46,  1.87s/it]PermutationExplainer explainer:   7%|6         | 20/300 [00:35<09:07,  1.95s/it]PermutationExplainer explainer:   7%|7         | 21/300 [00:37<08:48,  1.89s/it]PermutationExplainer explainer:   7%|7         | 22/300 [00:39<08:28,  1.83s/it]PermutationExplainer explainer:   8%|7         | 23/300 [00:40<08:32,  1.85s/it]PermutationExplainer explainer:   8%|8         | 24/300 [00:42<08:30,  1.85s/it]PermutationExplainer explainer:   8%|8         | 25/300 [00:44<08:20,  1.82s/it]PermutationExplainer explainer:   9%|8         | 26/300 [00:46<08:44,  1.91s/it]PermutationExplainer explainer:   9%|9         | 27/300 [00:48<08:32,  1.88s/it]PermutationExplainer explainer:   9%|9         | 28/300 [00:50<08:44,  1.93s/it]PermutationExplainer explainer:  10%|9         | 29/300 [00:52<08:27,  1.87s/it]PermutationExplainer explainer:  10%|#         | 30/300 [00:54<08:18,  1.85s/it]PermutationExplainer explainer:  10%|#         | 31/300 [00:56<08:36,  1.92s/it]PermutationExplainer explainer:  11%|#         | 32/300 [00:58<08:30,  1.90s/it]PermutationExplainer explainer:  11%|#1        | 33/300 [00:59<08:34,  1.93s/it]PermutationExplainer explainer:  11%|#1        | 34/300 [01:02<08:39,  1.95s/it]PermutationExplainer explainer:  12%|#1        | 35/300 [01:03<08:28,  1.92s/it]PermutationExplainer explainer:  12%|#2        | 36/300 [01:05<08:12,  1.87s/it]PermutationExplainer explainer:  12%|#2        | 37/300 [01:07<08:02,  1.83s/it]PermutationExplainer explainer:  13%|#2        | 38/300 [01:09<07:54,  1.81s/it]PermutationExplainer explainer:  13%|#3        | 39/300 [01:11<08:10,  1.88s/it]PermutationExplainer explainer:  13%|#3        | 40/300 [01:12<08:02,  1.86s/it]PermutationExplainer explainer:  14%|#3        | 41/300 [01:14<07:53,  1.83s/it]PermutationExplainer explainer:  14%|#4        | 42/300 [01:16<07:50,  1.82s/it]PermutationExplainer explainer:  14%|#4        | 43/300 [01:18<08:07,  1.90s/it]PermutationExplainer explainer:  15%|#4        | 44/300 [01:20<08:00,  1.88s/it]PermutationExplainer explainer:  15%|#5        | 45/300 [01:22<08:09,  1.92s/it]PermutationExplainer explainer:  15%|#5        | 46/300 [01:24<07:54,  1.87s/it]PermutationExplainer explainer:  16%|#5        | 47/300 [01:26<07:49,  1.85s/it]PermutationExplainer explainer:  16%|#6        | 48/300 [01:27<07:48,  1.86s/it]PermutationExplainer explainer:  16%|#6        | 49/300 [01:29<07:40,  1.83s/it]PermutationExplainer explainer:  17%|#6        | 50/300 [01:31<07:43,  1.85s/it]PermutationExplainer explainer:  17%|#7        | 51/300 [01:33<07:37,  1.84s/it]PermutationExplainer explainer:  17%|#7        | 52/300 [01:35<07:50,  1.90s/it]PermutationExplainer explainer:  18%|#7        | 53/300 [01:37<07:47,  1.89s/it]PermutationExplainer explainer:  18%|#8        | 54/300 [01:39<07:49,  1.91s/it]PermutationExplainer explainer:  18%|#8        | 55/300 [01:41<07:53,  1.93s/it]PermutationExplainer explainer:  19%|#8        | 56/300 [01:43<08:00,  1.97s/it]PermutationExplainer explainer:  19%|#9        | 57/300 [01:45<07:54,  1.95s/it]PermutationExplainer explainer:  19%|#9        | 58/300 [01:46<07:42,  1.91s/it]PermutationExplainer explainer:  20%|#9        | 59/300 [01:48<07:44,  1.93s/it]PermutationExplainer explainer:  20%|##        | 60/300 [01:50<07:41,  1.92s/it]PermutationExplainer explainer:  20%|##        | 61/300 [01:52<07:36,  1.91s/it]PermutationExplainer explainer:  21%|##        | 62/300 [01:54<07:32,  1.90s/it]PermutationExplainer explainer:  21%|##1       | 63/300 [01:56<07:37,  1.93s/it]PermutationExplainer explainer:  21%|##1       | 64/300 [01:58<07:18,  1.86s/it]PermutationExplainer explainer:  22%|##1       | 65/300 [02:00<07:11,  1.84s/it]PermutationExplainer explainer:  22%|##2       | 66/300 [02:01<07:06,  1.82s/it]PermutationExplainer explainer:  22%|##2       | 67/300 [02:03<07:02,  1.81s/it]PermutationExplainer explainer:  23%|##2       | 68/300 [02:05<07:00,  1.81s/it]PermutationExplainer explainer:  23%|##3       | 69/300 [02:07<06:51,  1.78s/it]PermutationExplainer explainer:  23%|##3       | 70/300 [02:09<07:09,  1.87s/it]PermutationExplainer explainer:  24%|##3       | 71/300 [02:11<06:58,  1.83s/it]PermutationExplainer explainer:  24%|##4       | 72/300 [02:12<07:06,  1.87s/it]PermutationExplainer explainer:  24%|##4       | 73/300 [02:15<07:18,  1.93s/it]PermutationExplainer explainer:  25%|##4       | 74/300 [02:16<07:10,  1.91s/it]PermutationExplainer explainer:  25%|##5       | 75/300 [02:18<07:01,  1.87s/it]PermutationExplainer explainer:  25%|##5       | 76/300 [02:20<06:54,  1.85s/it]PermutationExplainer explainer:  26%|##5       | 77/300 [02:22<06:48,  1.83s/it]PermutationExplainer explainer:  26%|##6       | 78/300 [02:24<06:56,  1.88s/it]PermutationExplainer explainer:  26%|##6       | 79/300 [02:26<07:01,  1.91s/it]PermutationExplainer explainer:  27%|##6       | 80/300 [02:28<07:05,  1.93s/it]PermutationExplainer explainer:  27%|##7       | 81/300 [02:30<07:10,  1.96s/it]PermutationExplainer explainer:  27%|##7       | 82/300 [02:32<06:57,  1.92s/it]PermutationExplainer explainer:  28%|##7       | 83/300 [02:34<06:58,  1.93s/it]PermutationExplainer explainer:  28%|##8       | 84/300 [02:36<07:00,  1.94s/it]PermutationExplainer explainer:  28%|##8       | 85/300 [02:37<06:49,  1.90s/it]PermutationExplainer explainer:  29%|##8       | 86/300 [02:39<06:44,  1.89s/it]PermutationExplainer explainer:  29%|##9       | 87/300 [02:41<06:48,  1.92s/it]PermutationExplainer explainer:  29%|##9       | 88/300 [02:43<06:44,  1.91s/it]PermutationExplainer explainer:  30%|##9       | 89/300 [02:45<06:34,  1.87s/it]PermutationExplainer explainer:  30%|###       | 90/300 [02:47<06:27,  1.85s/it]PermutationExplainer explainer:  30%|###       | 91/300 [02:49<06:38,  1.91s/it]PermutationExplainer explainer:  31%|###       | 92/300 [02:51<06:35,  1.90s/it]PermutationExplainer explainer:  31%|###1      | 93/300 [02:53<06:37,  1.92s/it]PermutationExplainer explainer:  31%|###1      | 94/300 [02:55<06:42,  1.95s/it]PermutationExplainer explainer:  32%|###1      | 95/300 [02:56<06:32,  1.91s/it]PermutationExplainer explainer:  32%|###2      | 96/300 [02:58<06:25,  1.89s/it]PermutationExplainer explainer:  32%|###2      | 97/300 [03:00<06:23,  1.89s/it]PermutationExplainer explainer:  33%|###2      | 98/300 [03:02<06:34,  1.95s/it]PermutationExplainer explainer:  33%|###3      | 99/300 [03:04<06:11,  1.85s/it]PermutationExplainer explainer:  33%|###3      | 100/300 [03:06<06:23,  1.92s/it]PermutationExplainer explainer:  34%|###3      | 101/300 [03:08<06:24,  1.93s/it]PermutationExplainer explainer:  34%|###4      | 102/300 [03:10<06:16,  1.90s/it]PermutationExplainer explainer:  34%|###4      | 103/300 [03:12<06:10,  1.88s/it]PermutationExplainer explainer:  35%|###4      | 104/300 [03:13<06:13,  1.90s/it]PermutationExplainer explainer:  35%|###5      | 105/300 [03:15<06:15,  1.92s/it]PermutationExplainer explainer:  35%|###5      | 106/300 [03:17<06:06,  1.89s/it]PermutationExplainer explainer:  36%|###5      | 107/300 [03:19<06:06,  1.90s/it]PermutationExplainer explainer:  36%|###6      | 108/300 [03:21<06:13,  1.94s/it]PermutationExplainer explainer:  36%|###6      | 109/300 [03:23<06:03,  1.90s/it]PermutationExplainer explainer:  37%|###6      | 110/300 [03:25<06:03,  1.91s/it]PermutationExplainer explainer:  37%|###7      | 111/300 [03:27<06:02,  1.92s/it]PermutationExplainer explainer:  37%|###7      | 112/300 [03:29<06:06,  1.95s/it]PermutationExplainer explainer:  38%|###7      | 113/300 [03:31<06:00,  1.93s/it]PermutationExplainer explainer:  38%|###8      | 114/300 [03:33<05:55,  1.91s/it]PermutationExplainer explainer:  38%|###8      | 115/300 [03:34<05:43,  1.86s/it]PermutationExplainer explainer:  39%|###8      | 116/300 [03:36<05:50,  1.90s/it]PermutationExplainer explainer:  39%|###9      | 117/300 [03:38<05:54,  1.94s/it]PermutationExplainer explainer:  39%|###9      | 118/300 [03:40<05:42,  1.88s/it]PermutationExplainer explainer:  40%|###9      | 119/300 [03:42<05:42,  1.89s/it]PermutationExplainer explainer:  40%|####      | 120/300 [03:44<05:41,  1.90s/it]PermutationExplainer explainer:  40%|####      | 121/300 [03:46<05:43,  1.92s/it]PermutationExplainer explainer:  41%|####      | 122/300 [03:48<05:42,  1.93s/it]PermutationExplainer explainer:  41%|####1     | 123/300 [03:50<05:43,  1.94s/it]PermutationExplainer explainer:  41%|####1     | 124/300 [03:52<05:37,  1.92s/it]PermutationExplainer explainer:  42%|####1     | 125/300 [03:54<05:43,  1.96s/it]PermutationExplainer explainer:  42%|####2     | 126/300 [03:56<05:35,  1.93s/it]PermutationExplainer explainer:  42%|####2     | 127/300 [03:58<05:28,  1.90s/it]PermutationExplainer explainer:  43%|####2     | 128/300 [04:00<05:32,  1.93s/it]PermutationExplainer explainer:  43%|####3     | 129/300 [04:01<05:31,  1.94s/it]PermutationExplainer explainer:  43%|####3     | 130/300 [04:03<05:33,  1.96s/it]PermutationExplainer explainer:  44%|####3     | 131/300 [04:05<05:32,  1.97s/it]PermutationExplainer explainer:  44%|####4     | 132/300 [04:07<05:30,  1.97s/it]PermutationExplainer explainer:  44%|####4     | 133/300 [04:09<05:30,  1.98s/it]PermutationExplainer explainer:  45%|####4     | 134/300 [04:11<05:28,  1.98s/it]PermutationExplainer explainer:  45%|####5     | 135/300 [04:13<05:25,  1.97s/it]PermutationExplainer explainer:  45%|####5     | 136/300 [04:15<05:25,  1.99s/it]PermutationExplainer explainer:  46%|####5     | 137/300 [04:17<05:12,  1.92s/it]PermutationExplainer explainer:  46%|####6     | 138/300 [04:19<05:08,  1.90s/it]PermutationExplainer explainer:  46%|####6     | 139/300 [04:21<05:00,  1.86s/it]PermutationExplainer explainer:  47%|####6     | 140/300 [04:23<04:55,  1.84s/it]PermutationExplainer explainer:  47%|####6     | 141/300 [04:25<04:59,  1.89s/it]PermutationExplainer explainer:  47%|####7     | 142/300 [04:26<04:51,  1.84s/it]PermutationExplainer explainer:  48%|####7     | 143/300 [04:28<04:44,  1.81s/it]PermutationExplainer explainer:  48%|####8     | 144/300 [04:30<04:40,  1.80s/it]PermutationExplainer explainer:  48%|####8     | 145/300 [04:31<04:33,  1.76s/it]PermutationExplainer explainer:  49%|####8     | 146/300 [04:33<04:25,  1.73s/it]PermutationExplainer explainer:  49%|####9     | 147/300 [04:35<04:37,  1.81s/it]PermutationExplainer explainer:  49%|####9     | 148/300 [04:37<04:42,  1.86s/it]PermutationExplainer explainer:  50%|####9     | 149/300 [04:39<04:30,  1.79s/it]PermutationExplainer explainer:  50%|#####     | 150/300 [04:41<04:32,  1.82s/it]PermutationExplainer explainer:  50%|#####     | 151/300 [04:42<04:29,  1.81s/it]PermutationExplainer explainer:  51%|#####     | 152/300 [04:44<04:25,  1.80s/it]PermutationExplainer explainer:  51%|#####1    | 153/300 [04:46<04:26,  1.81s/it]PermutationExplainer explainer:  51%|#####1    | 154/300 [04:48<04:33,  1.88s/it]PermutationExplainer explainer:  52%|#####1    | 155/300 [04:50<04:27,  1.84s/it]PermutationExplainer explainer:  52%|#####2    | 156/300 [04:52<04:19,  1.81s/it]PermutationExplainer explainer:  52%|#####2    | 157/300 [04:53<04:18,  1.81s/it]PermutationExplainer explainer:  53%|#####2    | 158/300 [04:55<04:25,  1.87s/it]PermutationExplainer explainer:  53%|#####3    | 159/300 [04:57<04:24,  1.88s/it]PermutationExplainer explainer:  53%|#####3    | 160/300 [04:59<04:24,  1.89s/it]PermutationExplainer explainer:  54%|#####3    | 161/300 [05:01<04:31,  1.95s/it]PermutationExplainer explainer:  54%|#####4    | 162/300 [05:03<04:22,  1.90s/it]PermutationExplainer explainer:  54%|#####4    | 163/300 [05:05<04:16,  1.87s/it]PermutationExplainer explainer:  55%|#####4    | 164/300 [05:07<04:11,  1.85s/it]PermutationExplainer explainer:  55%|#####5    | 165/300 [05:09<04:09,  1.85s/it]PermutationExplainer explainer:  55%|#####5    | 166/300 [05:10<04:06,  1.84s/it]PermutationExplainer explainer:  56%|#####5    | 167/300 [05:12<04:09,  1.88s/it]PermutationExplainer explainer:  56%|#####6    | 168/300 [05:14<04:04,  1.85s/it]PermutationExplainer explainer:  56%|#####6    | 169/300 [05:16<04:02,  1.85s/it]PermutationExplainer explainer:  57%|#####6    | 170/300 [05:18<04:03,  1.88s/it]PermutationExplainer explainer:  57%|#####6    | 171/300 [05:20<03:55,  1.82s/it]PermutationExplainer explainer:  57%|#####7    | 172/300 [05:21<03:48,  1.79s/it]PermutationExplainer explainer:  58%|#####7    | 173/300 [05:23<03:47,  1.79s/it]PermutationExplainer explainer:  58%|#####8    | 174/300 [05:25<03:57,  1.88s/it]PermutationExplainer explainer:  58%|#####8    | 175/300 [05:27<03:51,  1.86s/it]PermutationExplainer explainer:  59%|#####8    | 176/300 [05:29<03:54,  1.89s/it]PermutationExplainer explainer:  59%|#####8    | 177/300 [05:31<03:48,  1.86s/it]PermutationExplainer explainer:  59%|#####9    | 178/300 [05:33<03:45,  1.85s/it]PermutationExplainer explainer:  60%|#####9    | 179/300 [05:34<03:44,  1.86s/it]PermutationExplainer explainer:  60%|######    | 180/300 [05:36<03:48,  1.91s/it]PermutationExplainer explainer:  60%|######    | 181/300 [05:38<03:46,  1.90s/it]PermutationExplainer explainer:  61%|######    | 182/300 [05:40<03:38,  1.85s/it]PermutationExplainer explainer:  61%|######1   | 183/300 [05:42<03:40,  1.88s/it]PermutationExplainer explainer:  61%|######1   | 184/300 [05:44<03:46,  1.95s/it]PermutationExplainer explainer:  62%|######1   | 185/300 [05:46<03:37,  1.89s/it]PermutationExplainer explainer:  62%|######2   | 186/300 [05:48<03:37,  1.90s/it]PermutationExplainer explainer:  62%|######2   | 187/300 [05:50<03:35,  1.91s/it]PermutationExplainer explainer:  63%|######2   | 188/300 [05:51<03:26,  1.85s/it]PermutationExplainer explainer:  63%|######3   | 189/300 [05:53<03:28,  1.88s/it]PermutationExplainer explainer:  63%|######3   | 190/300 [05:55<03:18,  1.80s/it]PermutationExplainer explainer:  64%|######3   | 191/300 [05:57<03:15,  1.79s/it]PermutationExplainer explainer:  64%|######4   | 192/300 [05:59<03:12,  1.78s/it]PermutationExplainer explainer:  64%|######4   | 193/300 [06:00<03:13,  1.81s/it]PermutationExplainer explainer:  65%|######4   | 194/300 [06:02<03:07,  1.77s/it]PermutationExplainer explainer:  65%|######5   | 195/300 [06:04<03:07,  1.79s/it]PermutationExplainer explainer:  65%|######5   | 196/300 [06:06<03:05,  1.79s/it]PermutationExplainer explainer:  66%|######5   | 197/300 [06:08<03:09,  1.84s/it]PermutationExplainer explainer:  66%|######6   | 198/300 [06:09<03:06,  1.83s/it]PermutationExplainer explainer:  66%|######6   | 199/300 [06:11<03:05,  1.84s/it]PermutationExplainer explainer:  67%|######6   | 200/300 [06:13<03:06,  1.86s/it]PermutationExplainer explainer:  67%|######7   | 201/300 [06:15<03:03,  1.86s/it]PermutationExplainer explainer:  67%|######7   | 202/300 [06:17<03:06,  1.90s/it]PermutationExplainer explainer:  68%|######7   | 203/300 [06:19<03:00,  1.86s/it]PermutationExplainer explainer:  68%|######8   | 204/300 [06:21<02:55,  1.82s/it]PermutationExplainer explainer:  68%|######8   | 205/300 [06:23<02:57,  1.86s/it]PermutationExplainer explainer:  69%|######8   | 206/300 [06:25<03:00,  1.92s/it]PermutationExplainer explainer:  69%|######9   | 207/300 [06:26<02:52,  1.86s/it]PermutationExplainer explainer:  69%|######9   | 208/300 [06:28<02:46,  1.81s/it]PermutationExplainer explainer:  70%|######9   | 209/300 [06:30<02:40,  1.76s/it]PermutationExplainer explainer:  70%|#######   | 210/300 [06:32<02:47,  1.86s/it]PermutationExplainer explainer:  70%|#######   | 211/300 [06:34<02:43,  1.84s/it]PermutationExplainer explainer:  71%|#######   | 212/300 [06:36<02:46,  1.89s/it]PermutationExplainer explainer:  71%|#######1  | 213/300 [06:37<02:42,  1.86s/it]PermutationExplainer explainer:  71%|#######1  | 214/300 [06:39<02:38,  1.84s/it]PermutationExplainer explainer:  72%|#######1  | 215/300 [06:41<02:38,  1.86s/it]PermutationExplainer explainer:  72%|#######2  | 216/300 [06:43<02:38,  1.88s/it]PermutationExplainer explainer:  72%|#######2  | 217/300 [06:45<02:34,  1.87s/it]PermutationExplainer explainer:  73%|#######2  | 218/300 [06:47<02:38,  1.93s/it]PermutationExplainer explainer:  73%|#######3  | 219/300 [06:49<02:35,  1.92s/it]PermutationExplainer explainer:  73%|#######3  | 220/300 [06:51<02:31,  1.89s/it]PermutationExplainer explainer:  74%|#######3  | 221/300 [06:53<02:29,  1.89s/it]PermutationExplainer explainer:  74%|#######4  | 222/300 [06:54<02:21,  1.81s/it]PermutationExplainer explainer:  74%|#######4  | 223/300 [06:56<02:23,  1.86s/it]PermutationExplainer explainer:  75%|#######4  | 224/300 [06:58<02:21,  1.86s/it]PermutationExplainer explainer:  75%|#######5  | 225/300 [07:00<02:22,  1.90s/it]PermutationExplainer explainer:  75%|#######5  | 226/300 [07:02<02:22,  1.92s/it]PermutationExplainer explainer:  76%|#######5  | 227/300 [07:04<02:19,  1.91s/it]PermutationExplainer explainer:  76%|#######6  | 228/300 [07:06<02:18,  1.92s/it]PermutationExplainer explainer:  76%|#######6  | 229/300 [07:08<02:15,  1.90s/it]PermutationExplainer explainer:  77%|#######6  | 230/300 [07:09<02:09,  1.85s/it]PermutationExplainer explainer:  77%|#######7  | 231/300 [07:11<02:03,  1.79s/it]PermutationExplainer explainer:  77%|#######7  | 232/300 [07:13<02:01,  1.78s/it]PermutationExplainer explainer:  78%|#######7  | 233/300 [07:15<02:00,  1.80s/it]PermutationExplainer explainer:  78%|#######8  | 234/300 [07:17<02:01,  1.84s/it]PermutationExplainer explainer:  78%|#######8  | 235/300 [07:18<02:00,  1.85s/it]PermutationExplainer explainer:  79%|#######8  | 236/300 [07:20<01:57,  1.84s/it]PermutationExplainer explainer:  79%|#######9  | 237/300 [07:22<01:54,  1.82s/it]PermutationExplainer explainer:  79%|#######9  | 238/300 [07:24<01:53,  1.83s/it]PermutationExplainer explainer:  80%|#######9  | 239/300 [07:26<01:49,  1.80s/it]PermutationExplainer explainer:  80%|########  | 240/300 [07:28<01:49,  1.83s/it]PermutationExplainer explainer:  80%|########  | 241/300 [07:29<01:47,  1.82s/it]PermutationExplainer explainer:  81%|########  | 242/300 [07:31<01:47,  1.85s/it]PermutationExplainer explainer:  81%|########1 | 243/300 [07:33<01:47,  1.89s/it]PermutationExplainer explainer:  81%|########1 | 244/300 [07:35<01:43,  1.85s/it]PermutationExplainer explainer:  82%|########1 | 245/300 [07:37<01:40,  1.83s/it]PermutationExplainer explainer:  82%|########2 | 246/300 [07:39<01:38,  1.82s/it]PermutationExplainer explainer:  82%|########2 | 247/300 [07:40<01:38,  1.85s/it]PermutationExplainer explainer:  83%|########2 | 248/300 [07:42<01:34,  1.81s/it]PermutationExplainer explainer:  83%|########2 | 249/300 [07:44<01:33,  1.84s/it]PermutationExplainer explainer:  83%|########3 | 250/300 [07:46<01:35,  1.91s/it]PermutationExplainer explainer:  84%|########3 | 251/300 [07:48<01:31,  1.87s/it]PermutationExplainer explainer:  84%|########4 | 252/300 [07:50<01:28,  1.84s/it]PermutationExplainer explainer:  84%|########4 | 253/300 [07:52<01:26,  1.84s/it]PermutationExplainer explainer:  85%|########4 | 254/300 [07:53<01:24,  1.83s/it]PermutationExplainer explainer:  85%|########5 | 255/300 [07:55<01:24,  1.88s/it]PermutationExplainer explainer:  85%|########5 | 256/300 [07:57<01:23,  1.89s/it]PermutationExplainer explainer:  86%|########5 | 257/300 [07:59<01:19,  1.85s/it]PermutationExplainer explainer:  86%|########6 | 258/300 [08:01<01:19,  1.90s/it]PermutationExplainer explainer:  86%|########6 | 259/300 [08:03<01:17,  1.90s/it]PermutationExplainer explainer:  87%|########6 | 260/300 [08:05<01:15,  1.88s/it]PermutationExplainer explainer:  87%|########7 | 261/300 [08:07<01:14,  1.91s/it]PermutationExplainer explainer:  87%|########7 | 262/300 [08:09<01:16,  2.01s/it]PermutationExplainer explainer:  88%|########7 | 263/300 [08:11<01:11,  1.93s/it]PermutationExplainer explainer:  88%|########8 | 264/300 [08:13<01:08,  1.91s/it]PermutationExplainer explainer:  88%|########8 | 265/300 [08:14<01:05,  1.87s/it]PermutationExplainer explainer:  89%|########8 | 266/300 [08:16<01:01,  1.80s/it]PermutationExplainer explainer:  89%|########9 | 267/300 [08:18<00:59,  1.81s/it]PermutationExplainer explainer:  89%|########9 | 268/300 [08:20<00:58,  1.84s/it]PermutationExplainer explainer:  90%|########9 | 269/300 [08:22<00:58,  1.87s/it]PermutationExplainer explainer:  90%|######### | 270/300 [08:24<00:57,  1.91s/it]PermutationExplainer explainer:  90%|######### | 271/300 [08:26<00:54,  1.89s/it]PermutationExplainer explainer:  91%|######### | 272/300 [08:27<00:52,  1.87s/it]PermutationExplainer explainer:  91%|#########1| 273/300 [08:29<00:50,  1.89s/it]PermutationExplainer explainer:  91%|#########1| 274/300 [08:31<00:48,  1.86s/it]PermutationExplainer explainer:  92%|#########1| 275/300 [08:33<00:46,  1.84s/it]PermutationExplainer explainer:  92%|#########2| 276/300 [08:35<00:43,  1.81s/it]PermutationExplainer explainer:  92%|#########2| 277/300 [08:37<00:42,  1.86s/it]PermutationExplainer explainer:  93%|#########2| 278/300 [08:38<00:40,  1.85s/it]PermutationExplainer explainer:  93%|#########3| 279/300 [08:40<00:38,  1.83s/it]PermutationExplainer explainer:  93%|#########3| 280/300 [08:42<00:37,  1.85s/it]PermutationExplainer explainer:  94%|#########3| 281/300 [08:44<00:35,  1.86s/it]PermutationExplainer explainer:  94%|#########3| 282/300 [08:46<00:34,  1.94s/it]PermutationExplainer explainer:  94%|#########4| 283/300 [08:48<00:32,  1.93s/it]PermutationExplainer explainer:  95%|#########4| 284/300 [08:50<00:31,  1.95s/it]PermutationExplainer explainer:  95%|#########5| 285/300 [08:52<00:28,  1.90s/it]PermutationExplainer explainer:  95%|#########5| 286/300 [08:54<00:27,  1.95s/it]PermutationExplainer explainer:  96%|#########5| 287/300 [08:56<00:24,  1.90s/it]PermutationExplainer explainer:  96%|#########6| 288/300 [08:57<00:21,  1.83s/it]PermutationExplainer explainer:  96%|#########6| 289/300 [08:59<00:20,  1.88s/it]PermutationExplainer explainer:  97%|#########6| 290/300 [09:01<00:18,  1.85s/it]PermutationExplainer explainer:  97%|#########7| 291/300 [09:03<00:16,  1.85s/it]PermutationExplainer explainer:  97%|#########7| 292/300 [09:05<00:14,  1.85s/it]PermutationExplainer explainer:  98%|#########7| 293/300 [09:07<00:12,  1.80s/it]PermutationExplainer explainer:  98%|#########8| 294/300 [09:09<00:11,  1.89s/it]PermutationExplainer explainer:  98%|#########8| 295/300 [09:10<00:09,  1.89s/it]PermutationExplainer explainer:  99%|#########8| 296/300 [09:12<00:07,  1.82s/it]PermutationExplainer explainer:  99%|#########9| 297/300 [09:14<00:05,  1.90s/it]PermutationExplainer explainer:  99%|#########9| 298/300 [09:16<00:03,  1.92s/it]PermutationExplainer explainer: 100%|#########9| 299/300 [09:18<00:01,  1.95s/it]PermutationExplainer explainer: 100%|##########| 300/300 [09:20<00:00,  1.87s/it]PermutationExplainer explainer: 301it [09:22,  1.87s/it]                         PermutationExplainer explainer: 301it [09:22,  1.91s/it]
-
-Hourly GHI  ->  Winning model: Hybrid_6
-  Feature                        Mean |SHAP|
-  Solar Zenith Angle                175.2703
-  CloudType_0                        80.6450
-  Relative Humidity                  46.9220
-  Temperature                        18.0921
-  Wind Speed                          7.9135
-  delta                               7.6613
-  CloudType_6                         7.6095
-  CloudType_3                         5.5877
-  CloudType_9                         3.8666
-  Pressure                            3.3506
-  CloudType_7                         2.8041
-  CloudType_8                         1.4443
-  CloudType_4                         1.0409
-  CloudType_2                         0.6683
-  CloudType_5                         0.1146
-PermutationExplainer explainer:  20%|##        | 6/30 [00:00<?, ?it/s]PermutationExplainer explainer:  27%|##6       | 8/30 [00:12<00:18,  1.21it/s]PermutationExplainer explainer:  30%|###       | 9/30 [00:13<00:25,  1.24s/it]PermutationExplainer explainer:  33%|###3      | 10/30 [00:15<00:27,  1.38s/it]PermutationExplainer explainer:  37%|###6      | 11/30 [00:17<00:27,  1.46s/it]PermutationExplainer explainer:  40%|####      | 12/30 [00:18<00:27,  1.52s/it]PermutationExplainer explainer:  43%|####3     | 13/30 [00:20<00:27,  1.60s/it]PermutationExplainer explainer:  47%|####6     | 14/30 [00:22<00:26,  1.66s/it]PermutationExplainer explainer:  50%|#####     | 15/30 [00:24<00:25,  1.69s/it]PermutationExplainer explainer:  53%|#####3    | 16/30 [00:25<00:23,  1.70s/it]PermutationExplainer explainer:  57%|#####6    | 17/30 [00:27<00:21,  1.68s/it]PermutationExplainer explainer:  60%|######    | 18/30 [00:29<00:20,  1.67s/it]PermutationExplainer explainer:  63%|######3   | 19/30 [00:30<00:18,  1.67s/it]PermutationExplainer explainer:  67%|######6   | 20/30 [00:32<00:16,  1.65s/it]PermutationExplainer explainer:  70%|#######   | 21/30 [00:34<00:14,  1.65s/it]PermutationExplainer explainer:  73%|#######3  | 22/30 [00:35<00:13,  1.68s/it]PermutationExplainer explainer:  77%|#######6  | 23/30 [00:37<00:11,  1.67s/it]PermutationExplainer explainer:  80%|########  | 24/30 [00:39<00:09,  1.65s/it]PermutationExplainer explainer:  83%|########3 | 25/30 [00:40<00:08,  1.67s/it]PermutationExplainer explainer:  87%|########6 | 26/30 [00:42<00:06,  1.66s/it]PermutationExplainer explainer:  90%|######### | 27/30 [00:44<00:04,  1.66s/it]PermutationExplainer explainer:  93%|#########3| 28/30 [00:45<00:03,  1.67s/it]PermutationExplainer explainer:  97%|#########6| 29/30 [00:47<00:01,  1.66s/it]PermutationExplainer explainer: 100%|##########| 30/30 [00:48<00:00,  1.62s/it]PermutationExplainer explainer: 31it [00:50,  1.65s/it]                        PermutationExplainer explainer: 31it [00:50,  2.03s/it]
-PermutationExplainer explainer:   9%|8         | 26/300 [00:00<?, ?it/s]PermutationExplainer explainer:   9%|9         | 28/300 [00:10<01:03,  4.27it/s]PermutationExplainer explainer:  10%|9         | 29/300 [00:11<01:23,  3.25it/s]PermutationExplainer explainer:  10%|#         | 30/300 [00:11<01:34,  2.86it/s]PermutationExplainer explainer:  10%|#         | 31/300 [00:12<01:38,  2.72it/s]PermutationExplainer explainer:  11%|#         | 32/300 [00:12<01:41,  2.65it/s]PermutationExplainer explainer:  11%|#1        | 33/300 [00:12<01:46,  2.50it/s]PermutationExplainer explainer:  11%|#1        | 34/300 [00:13<01:50,  2.42it/s]PermutationExplainer explainer:  12%|#1        | 35/300 [00:13<01:47,  2.46it/s]PermutationExplainer explainer:  12%|#2        | 36/300 [00:14<01:48,  2.44it/s]PermutationExplainer explainer:  12%|#2        | 37/300 [00:14<01:47,  2.45it/s]PermutationExplainer explainer:  13%|#2        | 38/300 [00:14<01:42,  2.56it/s]PermutationExplainer explainer:  13%|#3        | 39/300 [00:15<01:47,  2.44it/s]PermutationExplainer explainer:  13%|#3        | 40/300 [00:15<01:45,  2.47it/s]PermutationExplainer explainer:  14%|#3        | 41/300 [00:16<01:45,  2.46it/s]PermutationExplainer explainer:  14%|#4        | 42/300 [00:16<01:42,  2.51it/s]PermutationExplainer explainer:  14%|#4        | 43/300 [00:17<01:45,  2.43it/s]PermutationExplainer explainer:  15%|#4        | 44/300 [00:17<01:41,  2.52it/s]PermutationExplainer explainer:  15%|#5        | 45/300 [00:17<01:41,  2.50it/s]PermutationExplainer explainer:  15%|#5        | 46/300 [00:18<01:41,  2.49it/s]PermutationExplainer explainer:  16%|#5        | 47/300 [00:18<01:39,  2.53it/s]PermutationExplainer explainer:  16%|#6        | 48/300 [00:18<01:40,  2.50it/s]PermutationExplainer explainer:  16%|#6        | 49/300 [00:19<01:39,  2.52it/s]PermutationExplainer explainer:  17%|#6        | 50/300 [00:19<01:43,  2.41it/s]PermutationExplainer explainer:  17%|#7        | 51/300 [00:20<01:41,  2.46it/s]PermutationExplainer explainer:  17%|#7        | 52/300 [00:20<01:46,  2.33it/s]PermutationExplainer explainer:  18%|#7        | 53/300 [00:21<01:43,  2.39it/s]PermutationExplainer explainer:  18%|#8        | 54/300 [00:21<01:49,  2.25it/s]PermutationExplainer explainer:  18%|#8        | 55/300 [00:22<01:53,  2.15it/s]PermutationExplainer explainer:  19%|#8        | 56/300 [00:22<01:56,  2.10it/s]PermutationExplainer explainer:  19%|#9        | 57/300 [00:23<01:57,  2.07it/s]PermutationExplainer explainer:  19%|#9        | 58/300 [00:23<01:52,  2.15it/s]PermutationExplainer explainer:  20%|#9        | 59/300 [00:23<01:51,  2.17it/s]PermutationExplainer explainer:  20%|##        | 60/300 [00:24<01:50,  2.18it/s]PermutationExplainer explainer:  20%|##        | 61/300 [00:24<01:46,  2.25it/s]PermutationExplainer explainer:  21%|##        | 62/300 [00:25<01:44,  2.27it/s]PermutationExplainer explainer:  21%|##1       | 63/300 [00:25<01:44,  2.27it/s]PermutationExplainer explainer:  21%|##1       | 64/300 [00:26<01:34,  2.49it/s]PermutationExplainer explainer:  22%|##1       | 65/300 [00:26<01:31,  2.56it/s]PermutationExplainer explainer:  22%|##2       | 66/300 [00:26<01:33,  2.49it/s]PermutationExplainer explainer:  22%|##2       | 67/300 [00:27<01:35,  2.44it/s]PermutationExplainer explainer:  23%|##2       | 68/300 [00:27<01:39,  2.34it/s]PermutationExplainer explainer:  23%|##3       | 69/300 [00:28<01:34,  2.46it/s]PermutationExplainer explainer:  23%|##3       | 70/300 [00:28<01:36,  2.38it/s]PermutationExplainer explainer:  24%|##3       | 71/300 [00:28<01:32,  2.46it/s]PermutationExplainer explainer:  24%|##4       | 72/300 [00:29<01:36,  2.37it/s]PermutationExplainer explainer:  24%|##4       | 73/300 [00:29<01:38,  2.30it/s]PermutationExplainer explainer:  25%|##4       | 74/300 [00:30<01:35,  2.36it/s]PermutationExplainer explainer:  25%|##5       | 75/300 [00:30<01:34,  2.37it/s]PermutationExplainer explainer:  25%|##5       | 76/300 [00:31<01:33,  2.39it/s]PermutationExplainer explainer:  26%|##5       | 77/300 [00:31<01:30,  2.46it/s]PermutationExplainer explainer:  26%|##6       | 78/300 [00:31<01:34,  2.35it/s]PermutationExplainer explainer:  26%|##6       | 79/300 [00:32<01:41,  2.17it/s]PermutationExplainer explainer:  27%|##6       | 80/300 [00:33<01:49,  2.01it/s]PermutationExplainer explainer:  27%|##7       | 81/300 [00:33<01:46,  2.05it/s]PermutationExplainer explainer:  27%|##7       | 82/300 [00:33<01:39,  2.20it/s]PermutationExplainer explainer:  28%|##7       | 83/300 [00:34<01:36,  2.24it/s]PermutationExplainer explainer:  28%|##8       | 84/300 [00:34<01:37,  2.22it/s]PermutationExplainer explainer:  28%|##8       | 85/300 [00:35<01:32,  2.32it/s]PermutationExplainer explainer:  29%|##8       | 86/300 [00:35<01:30,  2.36it/s]PermutationExplainer explainer:  29%|##9       | 87/300 [00:36<01:32,  2.31it/s]PermutationExplainer explainer:  29%|##9       | 88/300 [00:36<01:32,  2.29it/s]PermutationExplainer explainer:  30%|##9       | 89/300 [00:36<01:24,  2.50it/s]PermutationExplainer explainer:  30%|###       | 90/300 [00:37<01:22,  2.55it/s]PermutationExplainer explainer:  30%|###       | 91/300 [00:37<01:26,  2.41it/s]PermutationExplainer explainer:  31%|###       | 92/300 [00:38<01:27,  2.38it/s]PermutationExplainer explainer:  31%|###1      | 93/300 [00:38<01:27,  2.37it/s]PermutationExplainer explainer:  31%|###1      | 94/300 [00:38<01:26,  2.37it/s]PermutationExplainer explainer:  32%|###1      | 95/300 [00:39<01:24,  2.44it/s]PermutationExplainer explainer:  32%|###2      | 96/300 [00:39<01:26,  2.37it/s]PermutationExplainer explainer:  32%|###2      | 97/300 [00:40<01:24,  2.42it/s]PermutationExplainer explainer:  33%|###2      | 98/300 [00:40<01:28,  2.28it/s]PermutationExplainer explainer:  33%|###3      | 99/300 [00:40<01:21,  2.46it/s]PermutationExplainer explainer:  33%|###3      | 100/300 [00:41<01:24,  2.37it/s]PermutationExplainer explainer:  34%|###3      | 101/300 [00:41<01:28,  2.25it/s]PermutationExplainer explainer:  34%|###4      | 102/300 [00:42<01:33,  2.11it/s]PermutationExplainer explainer:  34%|###4      | 103/300 [00:42<01:33,  2.10it/s]PermutationExplainer explainer:  35%|###4      | 104/300 [00:43<01:33,  2.11it/s]PermutationExplainer explainer:  35%|###5      | 105/300 [00:43<01:32,  2.11it/s]PermutationExplainer explainer:  35%|###5      | 106/300 [00:44<01:26,  2.24it/s]PermutationExplainer explainer:  36%|###5      | 107/300 [00:44<01:25,  2.25it/s]PermutationExplainer explainer:  36%|###6      | 108/300 [00:45<01:24,  2.27it/s]PermutationExplainer explainer:  36%|###6      | 109/300 [00:45<01:19,  2.41it/s]PermutationExplainer explainer:  37%|###6      | 110/300 [00:45<01:20,  2.37it/s]PermutationExplainer explainer:  37%|###7      | 111/300 [00:46<01:20,  2.36it/s]PermutationExplainer explainer:  37%|###7      | 112/300 [00:46<01:22,  2.27it/s]PermutationExplainer explainer:  38%|###7      | 113/300 [00:47<01:27,  2.15it/s]PermutationExplainer explainer:  38%|###8      | 114/300 [00:47<01:27,  2.13it/s]PermutationExplainer explainer:  38%|###8      | 115/300 [00:48<01:27,  2.12it/s]PermutationExplainer explainer:  39%|###8      | 116/300 [00:48<01:29,  2.05it/s]PermutationExplainer explainer:  39%|###9      | 117/300 [00:49<01:26,  2.11it/s]PermutationExplainer explainer:  39%|###9      | 118/300 [00:49<01:20,  2.26it/s]PermutationExplainer explainer:  40%|###9      | 119/300 [00:50<01:18,  2.31it/s]PermutationExplainer explainer:  40%|####      | 120/300 [00:50<01:14,  2.41it/s]PermutationExplainer explainer:  40%|####      | 121/300 [00:50<01:17,  2.31it/s]PermutationExplainer explainer:  41%|####      | 122/300 [00:51<01:16,  2.32it/s]PermutationExplainer explainer:  41%|####1     | 123/300 [00:51<01:17,  2.28it/s]PermutationExplainer explainer:  41%|####1     | 124/300 [00:52<01:19,  2.22it/s]PermutationExplainer explainer:  42%|####1     | 125/300 [00:52<01:25,  2.05it/s]PermutationExplainer explainer:  42%|####2     | 126/300 [00:53<01:25,  2.04it/s]PermutationExplainer explainer:  42%|####2     | 127/300 [00:53<01:19,  2.18it/s]PermutationExplainer explainer:  43%|####2     | 128/300 [00:54<01:18,  2.19it/s]PermutationExplainer explainer:  43%|####3     | 129/300 [00:54<01:17,  2.20it/s]PermutationExplainer explainer:  43%|####3     | 130/300 [00:55<01:18,  2.16it/s]PermutationExplainer explainer:  44%|####3     | 131/300 [00:55<01:14,  2.27it/s]PermutationExplainer explainer:  44%|####4     | 132/300 [00:55<01:12,  2.31it/s]PermutationExplainer explainer:  44%|####4     | 133/300 [00:56<01:12,  2.31it/s]PermutationExplainer explainer:  45%|####4     | 134/300 [00:56<01:14,  2.24it/s]PermutationExplainer explainer:  45%|####5     | 135/300 [00:57<01:19,  2.08it/s]PermutationExplainer explainer:  45%|####5     | 136/300 [00:57<01:19,  2.05it/s]PermutationExplainer explainer:  46%|####5     | 137/300 [00:58<01:17,  2.09it/s]PermutationExplainer explainer:  46%|####6     | 138/300 [00:58<01:14,  2.18it/s]PermutationExplainer explainer:  46%|####6     | 139/300 [00:59<01:10,  2.29it/s]PermutationExplainer explainer:  47%|####6     | 140/300 [00:59<01:08,  2.34it/s]PermutationExplainer explainer:  47%|####6     | 141/300 [00:59<01:07,  2.37it/s]PermutationExplainer explainer:  47%|####7     | 142/300 [01:00<01:06,  2.39it/s]PermutationExplainer explainer:  48%|####7     | 143/300 [01:00<01:03,  2.47it/s]PermutationExplainer explainer:  48%|####8     | 144/300 [01:01<00:59,  2.60it/s]PermutationExplainer explainer:  48%|####8     | 145/300 [01:01<00:56,  2.75it/s]PermutationExplainer explainer:  49%|####8     | 146/300 [01:01<00:53,  2.87it/s]PermutationExplainer explainer:  49%|####9     | 147/300 [01:02<00:59,  2.56it/s]PermutationExplainer explainer:  49%|####9     | 148/300 [01:02<01:06,  2.28it/s]PermutationExplainer explainer:  50%|####9     | 149/300 [01:03<01:03,  2.37it/s]PermutationExplainer explainer:  50%|#####     | 150/300 [01:03<01:05,  2.30it/s]PermutationExplainer explainer:  50%|#####     | 151/300 [01:04<01:07,  2.22it/s]PermutationExplainer explainer:  51%|#####     | 152/300 [01:04<01:03,  2.32it/s]PermutationExplainer explainer:  51%|#####1    | 153/300 [01:04<01:00,  2.42it/s]PermutationExplainer explainer:  51%|#####1    | 154/300 [01:05<01:03,  2.29it/s]PermutationExplainer explainer:  52%|#####1    | 155/300 [01:05<00:59,  2.46it/s]PermutationExplainer explainer:  52%|#####2    | 156/300 [01:06<00:57,  2.50it/s]PermutationExplainer explainer:  52%|#####2    | 157/300 [01:06<00:55,  2.58it/s]PermutationExplainer explainer:  53%|#####2    | 158/300 [01:06<00:56,  2.49it/s]PermutationExplainer explainer:  53%|#####3    | 159/300 [01:07<00:57,  2.46it/s]PermutationExplainer explainer:  53%|#####3    | 160/300 [01:07<00:58,  2.38it/s]PermutationExplainer explainer:  54%|#####3    | 161/300 [01:08<00:59,  2.33it/s]PermutationExplainer explainer:  54%|#####4    | 162/300 [01:08<01:00,  2.30it/s]PermutationExplainer explainer:  54%|#####4    | 163/300 [01:09<01:00,  2.28it/s]PermutationExplainer explainer:  55%|#####4    | 164/300 [01:09<00:58,  2.33it/s]PermutationExplainer explainer:  55%|#####5    | 165/300 [01:09<00:58,  2.32it/s]PermutationExplainer explainer:  55%|#####5    | 166/300 [01:10<00:56,  2.36it/s]PermutationExplainer explainer:  56%|#####5    | 167/300 [01:10<00:57,  2.32it/s]PermutationExplainer explainer:  56%|#####6    | 168/300 [01:11<00:56,  2.35it/s]PermutationExplainer explainer:  56%|#####6    | 169/300 [01:11<00:53,  2.44it/s]PermutationExplainer explainer:  57%|#####6    | 170/300 [01:11<00:51,  2.52it/s]PermutationExplainer explainer:  57%|#####6    | 171/300 [01:12<00:51,  2.52it/s]PermutationExplainer explainer:  57%|#####7    | 172/300 [01:12<00:48,  2.61it/s]PermutationExplainer explainer:  58%|#####7    | 173/300 [01:13<00:52,  2.44it/s]PermutationExplainer explainer:  58%|#####8    | 174/300 [01:13<00:57,  2.20it/s]PermutationExplainer explainer:  58%|#####8    | 175/300 [01:14<00:57,  2.18it/s]PermutationExplainer explainer:  59%|#####8    | 176/300 [01:14<00:57,  2.15it/s]PermutationExplainer explainer:  59%|#####8    | 177/300 [01:15<00:55,  2.23it/s]PermutationExplainer explainer:  59%|#####9    | 178/300 [01:15<00:53,  2.29it/s]PermutationExplainer explainer:  60%|#####9    | 179/300 [01:15<00:52,  2.30it/s]PermutationExplainer explainer:  60%|######    | 180/300 [01:16<00:54,  2.22it/s]PermutationExplainer explainer:  60%|######    | 181/300 [01:16<00:51,  2.30it/s]PermutationExplainer explainer:  61%|######    | 182/300 [01:17<00:47,  2.48it/s]PermutationExplainer explainer:  61%|######1   | 183/300 [01:17<00:47,  2.44it/s]PermutationExplainer explainer:  61%|######1   | 184/300 [01:17<00:49,  2.33it/s]PermutationExplainer explainer:  62%|######1   | 185/300 [01:18<00:46,  2.45it/s]PermutationExplainer explainer:  62%|######2   | 186/300 [01:18<00:46,  2.46it/s]PermutationExplainer explainer:  62%|######2   | 187/300 [01:19<00:46,  2.43it/s]PermutationExplainer explainer:  63%|######2   | 188/300 [01:19<00:45,  2.47it/s]PermutationExplainer explainer:  63%|######3   | 189/300 [01:19<00:43,  2.54it/s]PermutationExplainer explainer:  63%|######3   | 190/300 [01:20<00:42,  2.61it/s]PermutationExplainer explainer:  64%|######3   | 191/300 [01:20<00:42,  2.58it/s]PermutationExplainer explainer:  64%|######4   | 192/300 [01:21<00:42,  2.55it/s]PermutationExplainer explainer:  64%|######4   | 193/300 [01:21<00:41,  2.58it/s]PermutationExplainer explainer:  65%|######4   | 194/300 [01:21<00:40,  2.64it/s]PermutationExplainer explainer:  65%|######5   | 195/300 [01:22<00:39,  2.69it/s]PermutationExplainer explainer:  65%|######5   | 196/300 [01:22<00:38,  2.72it/s]PermutationExplainer explainer:  66%|######5   | 197/300 [01:22<00:40,  2.57it/s]PermutationExplainer explainer:  66%|######6   | 198/300 [01:23<00:40,  2.54it/s]PermutationExplainer explainer:  66%|######6   | 199/300 [01:23<00:40,  2.49it/s]PermutationExplainer explainer:  67%|######6   | 200/300 [01:24<00:42,  2.36it/s]PermutationExplainer explainer:  67%|######7   | 201/300 [01:24<00:40,  2.42it/s]PermutationExplainer explainer:  67%|######7   | 202/300 [01:25<00:41,  2.35it/s]PermutationExplainer explainer:  68%|######7   | 203/300 [01:25<00:40,  2.41it/s]PermutationExplainer explainer:  68%|######8   | 204/300 [01:25<00:37,  2.54it/s]PermutationExplainer explainer:  68%|######8   | 205/300 [01:26<00:38,  2.48it/s]PermutationExplainer explainer:  69%|######8   | 206/300 [01:26<00:39,  2.38it/s]PermutationExplainer explainer:  69%|######9   | 207/300 [01:27<00:36,  2.53it/s]PermutationExplainer explainer:  69%|######9   | 208/300 [01:27<00:34,  2.67it/s]PermutationExplainer explainer:  70%|######9   | 209/300 [01:27<00:32,  2.80it/s]PermutationExplainer explainer:  70%|#######   | 210/300 [01:28<00:35,  2.56it/s]PermutationExplainer explainer:  70%|#######   | 211/300 [01:28<00:34,  2.60it/s]PermutationExplainer explainer:  71%|#######   | 212/300 [01:28<00:34,  2.54it/s]PermutationExplainer explainer:  71%|#######1  | 213/300 [01:29<00:34,  2.53it/s]PermutationExplainer explainer:  71%|#######1  | 214/300 [01:29<00:33,  2.53it/s]PermutationExplainer explainer:  72%|#######1  | 215/300 [01:30<00:34,  2.46it/s]PermutationExplainer explainer:  72%|#######2  | 216/300 [01:30<00:34,  2.44it/s]PermutationExplainer explainer:  72%|#######2  | 217/300 [01:31<00:33,  2.45it/s]PermutationExplainer explainer:  73%|#######2  | 218/300 [01:31<00:34,  2.38it/s]PermutationExplainer explainer:  73%|#######3  | 219/300 [01:31<00:34,  2.35it/s]PermutationExplainer explainer:  73%|#######3  | 220/300 [01:32<00:32,  2.48it/s]PermutationExplainer explainer:  74%|#######3  | 221/300 [01:32<00:31,  2.51it/s]PermutationExplainer explainer:  74%|#######4  | 222/300 [01:32<00:29,  2.63it/s]PermutationExplainer explainer:  74%|#######4  | 223/300 [01:33<00:30,  2.54it/s]PermutationExplainer explainer:  75%|#######4  | 224/300 [01:33<00:30,  2.53it/s]PermutationExplainer explainer:  75%|#######5  | 225/300 [01:34<00:31,  2.36it/s]PermutationExplainer explainer:  75%|#######5  | 226/300 [01:34<00:32,  2.28it/s]PermutationExplainer explainer:  76%|#######5  | 227/300 [01:35<00:31,  2.33it/s]PermutationExplainer explainer:  76%|#######6  | 228/300 [01:35<00:30,  2.33it/s]PermutationExplainer explainer:  76%|#######6  | 229/300 [01:36<00:30,  2.34it/s]PermutationExplainer explainer:  77%|#######6  | 230/300 [01:36<00:29,  2.41it/s]PermutationExplainer explainer:  77%|#######7  | 231/300 [01:36<00:27,  2.51it/s]PermutationExplainer explainer:  77%|#######7  | 232/300 [01:37<00:25,  2.69it/s]PermutationExplainer explainer:  78%|#######7  | 233/300 [01:37<00:25,  2.65it/s]PermutationExplainer explainer:  78%|#######8  | 234/300 [01:37<00:26,  2.50it/s]PermutationExplainer explainer:  78%|#######8  | 235/300 [01:38<00:25,  2.52it/s]PermutationExplainer explainer:  79%|#######8  | 236/300 [01:38<00:25,  2.51it/s]PermutationExplainer explainer:  79%|#######9  | 237/300 [01:39<00:25,  2.48it/s]PermutationExplainer explainer:  79%|#######9  | 238/300 [01:39<00:26,  2.37it/s]PermutationExplainer explainer:  80%|#######9  | 239/300 [01:40<00:26,  2.32it/s]PermutationExplainer explainer:  80%|########  | 240/300 [01:40<00:28,  2.12it/s]PermutationExplainer explainer:  80%|########  | 241/300 [01:41<00:26,  2.22it/s]PermutationExplainer explainer:  81%|########  | 242/300 [01:41<00:26,  2.15it/s]PermutationExplainer explainer:  81%|########1 | 243/300 [01:41<00:26,  2.16it/s]PermutationExplainer explainer:  81%|########1 | 244/300 [01:42<00:24,  2.29it/s]PermutationExplainer explainer:  82%|########1 | 245/300 [01:42<00:22,  2.43it/s]PermutationExplainer explainer:  82%|########2 | 246/300 [01:43<00:21,  2.56it/s]PermutationExplainer explainer:  82%|########2 | 247/300 [01:43<00:22,  2.39it/s]PermutationExplainer explainer:  83%|########2 | 248/300 [01:43<00:20,  2.50it/s]PermutationExplainer explainer:  83%|########2 | 249/300 [01:44<00:21,  2.40it/s]PermutationExplainer explainer:  83%|########3 | 250/300 [01:44<00:22,  2.19it/s]PermutationExplainer explainer:  84%|########3 | 251/300 [01:45<00:23,  2.11it/s]PermutationExplainer explainer:  84%|########4 | 252/300 [01:45<00:21,  2.22it/s]PermutationExplainer explainer:  84%|########4 | 253/300 [01:46<00:20,  2.24it/s]PermutationExplainer explainer:  85%|########4 | 254/300 [01:46<00:19,  2.33it/s]PermutationExplainer explainer:  85%|########5 | 255/300 [01:47<00:19,  2.32it/s]PermutationExplainer explainer:  85%|########5 | 256/300 [01:47<00:19,  2.29it/s]PermutationExplainer explainer:  86%|########5 | 257/300 [01:47<00:17,  2.40it/s]PermutationExplainer explainer:  86%|########6 | 258/300 [01:48<00:17,  2.44it/s]PermutationExplainer explainer:  86%|########6 | 259/300 [01:48<00:17,  2.38it/s]PermutationExplainer explainer:  87%|########6 | 260/300 [01:49<00:16,  2.37it/s]PermutationExplainer explainer:  87%|########7 | 261/300 [01:49<00:16,  2.36it/s]PermutationExplainer explainer:  87%|########7 | 262/300 [01:50<00:17,  2.16it/s]PermutationExplainer explainer:  88%|########7 | 263/300 [01:50<00:17,  2.10it/s]PermutationExplainer explainer:  88%|########8 | 264/300 [01:51<00:18,  1.94it/s]PermutationExplainer explainer:  88%|########8 | 265/300 [01:51<00:18,  1.89it/s]PermutationExplainer explainer:  89%|########8 | 266/300 [01:52<00:18,  1.85it/s]PermutationExplainer explainer:  89%|########9 | 267/300 [01:53<00:19,  1.69it/s]PermutationExplainer explainer:  89%|########9 | 268/300 [01:53<00:20,  1.55it/s]PermutationExplainer explainer:  90%|########9 | 269/300 [01:54<00:21,  1.42it/s]PermutationExplainer explainer:  90%|######### | 270/300 [01:55<00:23,  1.28it/s]PermutationExplainer explainer:  90%|######### | 271/300 [01:56<00:20,  1.40it/s]PermutationExplainer explainer:  91%|######### | 272/300 [01:56<00:17,  1.58it/s]PermutationExplainer explainer:  91%|#########1| 273/300 [01:57<00:15,  1.70it/s]PermutationExplainer explainer:  91%|#########1| 274/300 [01:57<00:13,  1.93it/s]PermutationExplainer explainer:  92%|#########1| 275/300 [01:57<00:12,  2.02it/s]PermutationExplainer explainer:  92%|#########2| 276/300 [01:58<00:11,  2.13it/s]PermutationExplainer explainer:  92%|#########2| 277/300 [01:58<00:10,  2.09it/s]PermutationExplainer explainer:  93%|#########2| 278/300 [01:59<00:09,  2.20it/s]PermutationExplainer explainer:  93%|#########3| 279/300 [01:59<00:10,  1.95it/s]PermutationExplainer explainer:  93%|#########3| 280/300 [02:00<00:10,  1.88it/s]PermutationExplainer explainer:  94%|#########3| 281/300 [02:01<00:10,  1.86it/s]PermutationExplainer explainer:  94%|#########3| 282/300 [02:01<00:10,  1.80it/s]PermutationExplainer explainer:  94%|#########4| 283/300 [02:02<00:09,  1.73it/s]PermutationExplainer explainer:  95%|#########4| 284/300 [02:02<00:09,  1.69it/s]PermutationExplainer explainer:  95%|#########5| 285/300 [02:03<00:08,  1.82it/s]PermutationExplainer explainer:  95%|#########5| 286/300 [02:03<00:07,  1.84it/s]PermutationExplainer explainer:  96%|#########5| 287/300 [02:04<00:06,  1.97it/s]PermutationExplainer explainer:  96%|#########6| 288/300 [02:04<00:06,  1.90it/s]PermutationExplainer explainer:  96%|#########6| 289/300 [02:05<00:06,  1.78it/s]PermutationExplainer explainer:  97%|#########6| 290/300 [02:06<00:05,  1.83it/s]PermutationExplainer explainer:  97%|#########7| 291/300 [02:06<00:04,  1.82it/s]PermutationExplainer explainer:  97%|#########7| 292/300 [02:07<00:04,  1.91it/s]PermutationExplainer explainer:  98%|#########7| 293/300 [02:07<00:03,  2.07it/s]PermutationExplainer explainer:  98%|#########8| 294/300 [02:07<00:02,  2.01it/s]PermutationExplainer explainer:  98%|#########8| 295/300 [02:08<00:02,  2.03it/s]PermutationExplainer explainer:  99%|#########8| 296/300 [02:08<00:02,  1.95it/s]PermutationExplainer explainer:  99%|#########9| 297/300 [02:09<00:01,  1.71it/s]PermutationExplainer explainer:  99%|#########9| 298/300 [02:10<00:01,  1.80it/s]PermutationExplainer explainer: 100%|#########9| 299/300 [02:10<00:00,  1.67it/s]PermutationExplainer explainer: 100%|##########| 300/300 [02:11<00:00,  1.76it/s]PermutationExplainer explainer: 301it [02:11,  1.80it/s]                         PermutationExplainer explainer: 301it [02:11,  2.08it/s]
-
-Hourly DNI  ->  Winning model: Hybrid_3
-  Feature                        Mean |SHAP|
-  CloudType_0                       189.3363
-  Solar Zenith Angle                107.1819
-  Relative Humidity                  75.4160
-  delta                              23.4172
-  Temperature                        13.7402
-  CloudType_7                        13.1480
-  Wind Speed                         13.0855
-  CloudType_3                        12.6104
-  CloudType_6                        12.3526
-  Pressure                            5.8598
-  CloudType_9                         3.3015
-  CloudType_4                         2.8011
-  CloudType_8                         1.9085
-  CloudType_2                         0.6162
-  CloudType_5                         0.3224
-PermutationExplainer explainer:  57%|#####6    | 17/30 [00:00<?, ?it/s]PermutationExplainer explainer:  63%|######3   | 19/30 [00:10<00:02,  4.65it/s]PermutationExplainer explainer:  67%|######6   | 20/30 [00:11<00:03,  2.94it/s]PermutationExplainer explainer:  70%|#######   | 21/30 [00:11<00:03,  2.46it/s]PermutationExplainer explainer:  73%|#######3  | 22/30 [00:12<00:03,  2.31it/s]PermutationExplainer explainer:  77%|#######6  | 23/30 [00:12<00:03,  2.30it/s]PermutationExplainer explainer:  80%|########  | 24/30 [00:13<00:02,  2.12it/s]PermutationExplainer explainer:  83%|########3 | 25/30 [00:13<00:02,  2.19it/s]PermutationExplainer explainer:  87%|########6 | 26/30 [00:14<00:02,  1.96it/s]PermutationExplainer explainer:  90%|######### | 27/30 [00:14<00:01,  1.80it/s]PermutationExplainer explainer:  93%|#########3| 28/30 [00:15<00:01,  1.77it/s]PermutationExplainer explainer:  97%|#########6| 29/30 [00:15<00:00,  1.80it/s]PermutationExplainer explainer: 100%|##########| 30/30 [00:16<00:00,  1.78it/s]PermutationExplainer explainer: 31it [00:17,  1.65it/s]                        PermutationExplainer explainer: 31it [00:17,  1.23s/it]
-
-Daily GHI  ->  Winning model: Hybrid_4
-  Feature                        Mean |SHAP|
-  KT                                  1.3115
-  delta                               0.6171
-  H_avg                               0.1500
-  T_avg                               0.0298
-  W_avg                               0.0168
-  P_avg                               0.0105
-
-Daily DNI  ->  Winning model: GBM
-  Feature                        Mean |SHAP|
-  KT                                  2.7644
-  delta                               0.1689
-  H_avg                               0.1523
-  T_avg                               0.0741
-  W_avg                               0.0445
-  P_avg                               0.0444
-
-==================================================
-Step 8.A finished
-==================================================
-
-
-==================================================
-Step 9 - CONVERT TXT TO MD 
-==================================================
-
-Report is saved to 'output.txt' and 'report.md'.
-
-==================================================
-Step 9 - ENDS 
-==================================================
-
-
-==================================================
-Step 10 - CONVERT MD TO HTML 
-==================================================
-
-HTML report saved to 'outputs/reports/Report_NewOrleans_web.html'.
-
-==================================================
-Step 10 - ENDS 
-==================================================
-
-=== EXIT 0 ===

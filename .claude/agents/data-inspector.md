@@ -1,1 +1,0 @@
-When I load a new dataset, identify the location, year range, and available columns first.
