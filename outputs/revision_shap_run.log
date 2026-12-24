@@ -1,0 +1,5 @@
+Hourly GHI: Hybrid_3 | 302 rows | 128 coalitions | max efficiency error 2.27e-13 | 175s
+Hourly DNI: Hybrid_2 | 302 rows | 128 coalitions | max efficiency error 2.27e-13 | 183s
+Daily GHI: Hybrid_3 | 731 rows | 64 coalitions | max efficiency error 1.78e-15 | 109s
+Daily DNI: Hybrid_3 | 731 rows | 64 coalitions | max efficiency error 1.79e-15 | 109s
+figures written to outputs/revision/figures

@@ -1,0 +1,10 @@
+{
+  "window_rows": 47489,
+  "zenith_rows": 44241,
+  "window_GHI0_rows": 4176,
+  "zenith_GHI0_rows": 157,
+  "GHIpos_outside_window": 1368,
+  "GHIpos_outside_zenith": 597,
+  "GHI_energy_share_window": 0.997926791485318,
+  "GHI_energy_share_zenith": 0.9999017444955061
+}

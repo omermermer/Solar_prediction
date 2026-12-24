@@ -1,0 +1,160 @@
+{'python': '3.13.1', 'platform': 'Windows-11-10.0.26200-SP0', 'processor': 'Intel64 Family 6 Model 170 Stepping 4, GenuineIntel', 'cpu_count': 14, 'numpy': '2.5.3', 'pandas': '3.0.6', 'scikit-learn': '1.10.0', 'xgboost': '3.5.0', 'seed': 42, 'shap': 'not installed'}
+
+[D] Chronological hold-out + forward chaining (hourly zenith, daily CF)
+  Hourly GHI | random
+    LR        R2=0.8392 RMSE=113.0412 MAE=87.3654 MASE=0.656 (orig 0.271) fit=0.0s
+    DT        R2=0.8561 RMSE=106.9424 MAE=61.3095 MASE=0.460 (orig 0.190) fit=0.2s
+    RF        R2=0.9272 RMSE=76.0495 MAE=45.5479 MASE=0.342 (orig 0.141) fit=9.9s
+    GB        R2=0.9179 RMSE=80.7751 MAE=52.6604 MASE=0.395 (orig 0.163) fit=3.0s
+    XGBoost   R2=0.9270 RMSE=76.1569 MAE=46.5445 MASE=0.349 (orig 0.144) fit=0.2s
+    k-NN      R2=0.9116 RMSE=83.8050 MAE=55.8780 MASE=0.419 (orig 0.173) fit=0.0s
+    Hybrid_1  R2=0.9259 RMSE=76.7441 MAE=48.8560 MASE=0.367 (orig 0.152) fit=10.7s
+    Hybrid_2  R2=0.9298 RMSE=74.6983 MAE=45.4175 MASE=0.341 (orig 0.141) fit=31.7s
+    Hybrid_3  R2=0.9311 RMSE=73.9878 MAE=44.6939 MASE=0.336 (orig 0.139) fit=30.3s
+  Hourly GHI | chrono
+    LR        R2=0.8421 RMSE=111.5641 MAE=84.5391 MASE=0.631 (orig 0.291) fit=0.0s
+    DT        R2=0.8568 RMSE=106.2503 MAE=62.3547 MASE=0.466 (orig 0.214) fit=0.2s
+    RF        R2=0.9232 RMSE=77.8404 MAE=46.1810 MASE=0.345 (orig 0.159) fit=9.8s
+    GB        R2=0.9201 RMSE=79.3719 MAE=51.3138 MASE=0.383 (orig 0.176) fit=3.1s
+    XGBoost   R2=0.9190 RMSE=79.9108 MAE=48.1895 MASE=0.360 (orig 0.166) fit=0.2s
+    k-NN      R2=0.8989 RMSE=89.2951 MAE=58.6311 MASE=0.438 (orig 0.202) fit=0.0s
+    Hybrid_1  R2=0.9227 RMSE=78.0644 MAE=49.5557 MASE=0.370 (orig 0.170) fit=10.5s
+    Hybrid_2  R2=0.9260 RMSE=76.4039 MAE=46.2593 MASE=0.345 (orig 0.159) fit=42.7s
+    Hybrid_3  R2=0.9263 RMSE=76.2464 MAE=45.8025 MASE=0.342 (orig 0.158) fit=36.0s
+  Hourly DNI | random
+    LR        R2=0.8035 RMSE=150.9104 MAE=120.8677 MASE=0.464 (orig 0.312) fit=0.0s
+    DT        R2=0.8204 RMSE=144.2568 MAE=92.9743 MASE=0.357 (orig 0.240) fit=0.3s
+    RF        R2=0.9052 RMSE=104.8295 MAE=71.7109 MASE=0.275 (orig 0.185) fit=16.8s
+    GB        R2=0.8948 RMSE=110.4236 MAE=79.4012 MASE=0.305 (orig 0.205) fit=4.7s
+    XGBoost   R2=0.9060 RMSE=104.3684 MAE=71.8704 MASE=0.276 (orig 0.186) fit=0.2s
+    k-NN      R2=0.8890 RMSE=113.4408 MAE=77.2193 MASE=0.296 (orig 0.200) fit=0.0s
+    Hybrid_1  R2=0.9033 RMSE=105.8359 MAE=73.6889 MASE=0.283 (orig 0.190) fit=9.3s
+    Hybrid_2  R2=0.9078 RMSE=103.3865 MAE=70.5499 MASE=0.271 (orig 0.182) fit=33.1s
+    Hybrid_3  R2=0.9097 RMSE=102.3019 MAE=69.5961 MASE=0.267 (orig 0.180) fit=32.8s
+  Hourly DNI | chrono
+    LR        R2=0.7710 RMSE=158.2875 MAE=125.6619 MASE=0.482 (orig 0.353) fit=0.0s
+    DT        R2=0.7684 RMSE=159.1982 MAE=108.9767 MASE=0.418 (orig 0.306) fit=0.2s
+    RF        R2=0.8773 RMSE=115.8946 MAE=82.5038 MASE=0.317 (orig 0.232) fit=16.2s
+    GB        R2=0.8796 RMSE=114.7790 MAE=84.4644 MASE=0.324 (orig 0.237) fit=4.8s
+    XGBoost   R2=0.8719 RMSE=118.3877 MAE=83.7699 MASE=0.321 (orig 0.235) fit=0.2s
+    k-NN      R2=0.8533 RMSE=126.6856 MAE=89.3887 MASE=0.343 (orig 0.251) fit=0.0s
+    Hybrid_1  R2=0.8816 RMSE=113.8485 MAE=82.3623 MASE=0.316 (orig 0.231) fit=9.0s
+    Hybrid_2  R2=0.8847 RMSE=112.3046 MAE=80.3886 MASE=0.308 (orig 0.226) fit=25.0s
+    Hybrid_3  R2=0.8844 RMSE=112.4889 MAE=80.1560 MASE=0.308 (orig 0.225) fit=27.4s
+  Daily GHI | random
+    LR        R2=0.8777 RMSE=0.7009 MAE=0.5235 MASE=0.309 (orig 0.228) fit=0.0s
+    DT        R2=0.8014 RMSE=0.8929 MAE=0.6207 MASE=0.366 (orig 0.270) fit=0.0s
+    RF        R2=0.9028 RMSE=0.6248 MAE=0.4265 MASE=0.252 (orig 0.186) fit=0.7s
+    GB        R2=0.9061 RMSE=0.6141 MAE=0.4421 MASE=0.261 (orig 0.193) fit=0.3s
+    XGBoost   R2=0.8948 RMSE=0.6498 MAE=0.4575 MASE=0.270 (orig 0.199) fit=0.2s
+    k-NN      R2=0.8843 RMSE=0.6815 MAE=0.4997 MASE=0.295 (orig 0.218) fit=0.0s
+    Hybrid_1  R2=0.9127 RMSE=0.5919 MAE=0.4268 MASE=0.252 (orig 0.186) fit=0.8s
+    Hybrid_2  R2=0.9138 RMSE=0.5884 MAE=0.4196 MASE=0.248 (orig 0.183) fit=2.1s
+    Hybrid_3  R2=0.9141 RMSE=0.5874 MAE=0.4177 MASE=0.246 (orig 0.182) fit=2.3s
+  Daily GHI | chrono
+    LR        R2=0.8848 RMSE=0.6510 MAE=0.4926 MASE=0.287 (orig 0.301) fit=0.0s
+    DT        R2=0.7845 RMSE=0.8903 MAE=0.6125 MASE=0.357 (orig 0.374) fit=0.0s
+    RF        R2=0.8898 RMSE=0.6366 MAE=0.4304 MASE=0.251 (orig 0.263) fit=0.7s
+    GB        R2=0.9009 RMSE=0.6036 MAE=0.4428 MASE=0.258 (orig 0.270) fit=0.3s
+    XGBoost   R2=0.8865 RMSE=0.6460 MAE=0.4517 MASE=0.263 (orig 0.276) fit=0.1s
+    k-NN      R2=0.8646 RMSE=0.7056 MAE=0.5308 MASE=0.309 (orig 0.324) fit=0.0s
+    Hybrid_1  R2=0.9068 RMSE=0.5855 MAE=0.4273 MASE=0.249 (orig 0.261) fit=0.8s
+    Hybrid_2  R2=0.9069 RMSE=0.5852 MAE=0.4215 MASE=0.246 (orig 0.257) fit=2.0s
+    Hybrid_3  R2=0.9073 RMSE=0.5838 MAE=0.4194 MASE=0.244 (orig 0.256) fit=2.1s
+  Daily DNI | random
+    LR        R2=0.9345 RMSE=0.7719 MAE=0.5947 MASE=0.177 (orig 0.170) fit=0.0s
+    DT        R2=0.8395 RMSE=1.2085 MAE=0.9017 MASE=0.268 (orig 0.258) fit=0.0s
+    RF        R2=0.9301 RMSE=0.7973 MAE=0.6160 MASE=0.183 (orig 0.176) fit=0.7s
+    GB        R2=0.9313 RMSE=0.7908 MAE=0.6229 MASE=0.185 (orig 0.178) fit=0.3s
+    XGBoost   R2=0.9362 RMSE=0.7620 MAE=0.5861 MASE=0.174 (orig 0.168) fit=0.1s
+    k-NN      R2=0.9162 RMSE=0.8733 MAE=0.6611 MASE=0.197 (orig 0.189) fit=0.0s
+    Hybrid_1  R2=0.9388 RMSE=0.7463 MAE=0.5758 MASE=0.171 (orig 0.165) fit=0.8s
+    Hybrid_2  R2=0.9400 RMSE=0.7390 MAE=0.5686 MASE=0.169 (orig 0.163) fit=2.1s
+    Hybrid_3  R2=0.9431 RMSE=0.7197 MAE=0.5524 MASE=0.164 (orig 0.158) fit=2.3s
+  Daily DNI | chrono
+    LR        R2=0.9263 RMSE=0.7904 MAE=0.6173 MASE=0.184 (orig 0.187) fit=0.0s
+    DT        R2=0.8366 RMSE=1.1774 MAE=0.8874 MASE=0.264 (orig 0.269) fit=0.0s
+    RF        R2=0.9088 RMSE=0.8797 MAE=0.6767 MASE=0.201 (orig 0.205) fit=0.7s
+    GB        R2=0.9188 RMSE=0.8301 MAE=0.6546 MASE=0.195 (orig 0.198) fit=0.3s
+    XGBoost   R2=0.9118 RMSE=0.8648 MAE=0.6578 MASE=0.196 (orig 0.199) fit=0.1s
+    k-NN      R2=0.8828 RMSE=0.9971 MAE=0.7657 MASE=0.228 (orig 0.232) fit=0.0s
+    Hybrid_1  R2=0.9265 RMSE=0.7898 MAE=0.6231 MASE=0.185 (orig 0.189) fit=0.8s
+    Hybrid_2  R2=0.9264 RMSE=0.7904 MAE=0.6173 MASE=0.184 (orig 0.187) fit=2.2s
+    Hybrid_3  R2=0.9278 RMSE=0.7824 MAE=0.6098 MASE=0.182 (orig 0.185) fit=2.4s
+  -> outputs/revision/D_holdout.csv
+    Hourly GHI kfold10_shuffled  LR        R2=0.8428±0.0059
+    Hourly GHI kfold10_shuffled  DT        R2=0.8573±0.0062
+    Hourly GHI kfold10_shuffled  RF        R2=0.9268±0.0036
+    Hourly GHI kfold10_shuffled  GB        R2=0.9163±0.0034
+    Hourly GHI kfold10_shuffled  XGBoost   R2=0.9273±0.0043
+    Hourly GHI kfold10_shuffled  k-NN      R2=0.9117±0.0043
+    Hourly GHI kfold10_shuffled  Hybrid_1  R2=0.9234±0.0035
+    Hourly GHI kfold10_shuffled  Hybrid_2  R2=0.9279±0.0035
+    Hourly GHI kfold10_shuffled  Hybrid_3  R2=0.9293±0.0037
+    Hourly GHI forward_by_year   LR        R2=0.8389±0.0103
+    Hourly GHI forward_by_year   DT        R2=0.8474±0.0155
+    Hourly GHI forward_by_year   RF        R2=0.9199±0.0082
+    Hourly GHI forward_by_year   GB        R2=0.9170±0.0078
+    Hourly GHI forward_by_year   XGBoost   R2=0.9168±0.0092
+    Hourly GHI forward_by_year   k-NN      R2=0.8955±0.0111
+    Hourly GHI forward_by_year   Hybrid_1  R2=0.9195±0.0076
+    Hourly GHI forward_by_year   Hybrid_2  R2=0.9228±0.0076
+    Hourly GHI forward_by_year   Hybrid_3  R2=0.9235±0.0075
+    Hourly DNI kfold10_shuffled  LR        R2=0.8050±0.0055
+    Hourly DNI kfold10_shuffled  DT        R2=0.8195±0.0060
+    Hourly DNI kfold10_shuffled  RF        R2=0.9070±0.0033
+    Hourly DNI kfold10_shuffled  GB        R2=0.8939±0.0042
+    Hourly DNI kfold10_shuffled  XGBoost   R2=0.9061±0.0032
+    Hourly DNI kfold10_shuffled  k-NN      R2=0.8877±0.0040
+    Hourly DNI kfold10_shuffled  Hybrid_1  R2=0.9009±0.0039
+    Hourly DNI kfold10_shuffled  Hybrid_2  R2=0.9067±0.0036
+    Hourly DNI kfold10_shuffled  Hybrid_3  R2=0.9080±0.0035
+    Hourly DNI forward_by_year   LR        R2=0.7957±0.0241
+    Hourly DNI forward_by_year   DT        R2=0.7900±0.0225
+    Hourly DNI forward_by_year   RF        R2=0.8890±0.0136
+    Hourly DNI forward_by_year   GB        R2=0.8907±0.0125
+    Hourly DNI forward_by_year   XGBoost   R2=0.8859±0.0175
+    Hourly DNI forward_by_year   k-NN      R2=0.8635±0.0145
+    Hourly DNI forward_by_year   Hybrid_1  R2=0.8926±0.0124
+    Hourly DNI forward_by_year   Hybrid_2  R2=0.8952±0.0124
+    Hourly DNI forward_by_year   Hybrid_3  R2=0.8955±0.0131
+    Daily GHI kfold10_shuffled  LR        R2=0.8759±0.0124
+    Daily GHI kfold10_shuffled  DT        R2=0.7820±0.0195
+    Daily GHI kfold10_shuffled  RF        R2=0.8911±0.0100
+    Daily GHI kfold10_shuffled  GB        R2=0.8983±0.0100
+    Daily GHI kfold10_shuffled  XGBoost   R2=0.8849±0.0112
+    Daily GHI kfold10_shuffled  k-NN      R2=0.8768±0.0076
+    Daily GHI kfold10_shuffled  Hybrid_1  R2=0.9060±0.0085
+    Daily GHI kfold10_shuffled  Hybrid_2  R2=0.9061±0.0077
+    Daily GHI kfold10_shuffled  Hybrid_3  R2=0.9065±0.0078
+    Daily GHI forward_by_year   LR        R2=0.8732±0.0180
+    Daily GHI forward_by_year   DT        R2=0.7526±0.0503
+    Daily GHI forward_by_year   RF        R2=0.8820±0.0120
+    Daily GHI forward_by_year   GB        R2=0.8934±0.0136
+    Daily GHI forward_by_year   XGBoost   R2=0.8751±0.0126
+    Daily GHI forward_by_year   k-NN      R2=0.8562±0.0177
+    Daily GHI forward_by_year   Hybrid_1  R2=0.8994±0.0121
+    Daily GHI forward_by_year   Hybrid_2  R2=0.8999±0.0108
+    Daily GHI forward_by_year   Hybrid_3  R2=0.9000±0.0107
+    Daily DNI kfold10_shuffled  LR        R2=0.9321±0.0056
+    Daily DNI kfold10_shuffled  DT        R2=0.8303±0.0165
+    Daily DNI kfold10_shuffled  RF        R2=0.9218±0.0083
+    Daily DNI kfold10_shuffled  GB        R2=0.9234±0.0067
+    Daily DNI kfold10_shuffled  XGBoost   R2=0.9236±0.0071
+    Daily DNI kfold10_shuffled  k-NN      R2=0.9077±0.0067
+    Daily DNI kfold10_shuffled  Hybrid_1  R2=0.9315±0.0055
+    Daily DNI kfold10_shuffled  Hybrid_2  R2=0.9327±0.0053
+    Daily DNI kfold10_shuffled  Hybrid_3  R2=0.9345±0.0052
+    Daily DNI forward_by_year   LR        R2=0.9321±0.0113
+    Daily DNI forward_by_year   DT        R2=0.8242±0.0124
+    Daily DNI forward_by_year   RF        R2=0.9145±0.0106
+    Daily DNI forward_by_year   GB        R2=0.9228±0.0087
+    Daily DNI forward_by_year   XGBoost   R2=0.9149±0.0105
+    Daily DNI forward_by_year   k-NN      R2=0.8893±0.0193
+    Daily DNI forward_by_year   Hybrid_1  R2=0.9294±0.0095
+    Daily DNI forward_by_year   Hybrid_2  R2=0.9301±0.0094
+    Daily DNI forward_by_year   Hybrid_3  R2=0.9310±0.0091
+  -> outputs/revision/D_cv_schemes.csv
+[D] done in 3444s
+
+[E] Drop-one-feature ablation

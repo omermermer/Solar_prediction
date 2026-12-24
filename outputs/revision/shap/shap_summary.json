@@ -1,0 +1,76 @@
+{
+  "Hourly GHI": {
+    "model": "Hybrid_3",
+    "n_explained": 302,
+    "n_background": 100,
+    "coalitions": 128,
+    "max_efficiency_error": 2.2737367544323206e-13,
+    "base_value": 373.1247669225584,
+    "mean_abs": {
+      "Solar zenith angle": 186.6077,
+      "Cloud Type": 104.1195,
+      "Relative humidity": 33.2553,
+      "Temperature": 9.5653,
+      "Pressure": 4.5674,
+      "Wind speed": 3.5423,
+      "Declination": 4.3796
+    },
+    "clearest": "2024-04-22 17:00:00",
+    "overcast": "2024-01-25 20:00:00"
+  },
+  "Hourly DNI": {
+    "model": "Hybrid_2",
+    "n_explained": 302,
+    "n_background": 100,
+    "coalitions": 128,
+    "max_efficiency_error": 2.2737367544323206e-13,
+    "base_value": 370.74957481113603,
+    "mean_abs": {
+      "Solar zenith angle": 104.2991,
+      "Cloud Type": 244.6774,
+      "Relative humidity": 52.3508,
+      "Temperature": 14.939,
+      "Pressure": 6.6654,
+      "Wind speed": 5.1762,
+      "Declination": 20.1696
+    },
+    "clearest": "2024-04-22 17:00:00",
+    "overcast": "2024-01-25 20:00:00"
+  },
+  "Daily GHI": {
+    "model": "Hybrid_3",
+    "n_explained": 731,
+    "n_background": 100,
+    "coalitions": 64,
+    "max_efficiency_error": 1.7763568394002505e-15,
+    "base_value": 4.4912989579567375,
+    "mean_abs": {
+      "Cloud-type fractions": 1.0052,
+      "Declination": 0.9991,
+      "Mean relative humidity": 0.3123,
+      "Mean temperature": 0.0937,
+      "Mean pressure": 0.0381,
+      "Mean wind speed": 0.0478
+    },
+    "clearest": "2023-11-01 00:00:00",
+    "overcast": "2024-09-11 00:00:00"
+  },
+  "Daily DNI": {
+    "model": "Hybrid_3",
+    "n_explained": 731,
+    "n_background": 100,
+    "coalitions": 64,
+    "max_efficiency_error": 1.790234627208065e-15,
+    "base_value": 4.507366114649801,
+    "mean_abs": {
+      "Cloud-type fractions": 2.296,
+      "Declination": 0.236,
+      "Mean relative humidity": 0.4445,
+      "Mean temperature": 0.1115,
+      "Mean pressure": 0.0563,
+      "Mean wind speed": 0.0544
+    },
+    "clearest": "2023-11-01 00:00:00",
+    "overcast": "2024-09-11 00:00:00"
+  }
+}

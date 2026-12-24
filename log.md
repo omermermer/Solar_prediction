@@ -4,6 +4,21 @@ Bu dosya, projede yapılan dosya ekleme/çıkarma ve önemli değişiklikleri ta
 
 ---
 
+## 2026-12-24
+
+- `requirements.txt` (ana dizin): eklendi. `.venv` kurulamadığından (GitHub'a yüklenemiyor),
+  projeyi klonlayan kişinin bağımlılıkları kendi ortamına kurabilmesi için `main.py`,
+  `revision_experiments.py` ve `revision_shap.py`'nin kullandığı tüm paketleri listeler
+  (numpy, pandas, scipy, matplotlib, scikit-learn, xgboost sabit sürümle; lightgbm, shap,
+  tabulate, requests sürümsüz — bu dördü yerel `.venv`'de kurulu değildi).
+- `revision_experiments.py` ve `revision_shap.py` (ana dizinde, önceden `README_revision.txt`
+  talimatıyla kopyalanmıştı) ilk kez tam olarak çalıştırıldı. `.venv`'e eksik olan scipy,
+  scikit-learn, xgboost kuruldu. Çalışma iki kez (uyku/oturum kesintisi nedeniyle) yarıda
+  durdu; `--blocks` parametresiyle sadece eksik kalan bloklardan devam edilerek
+  (A,B,C → D → E,F,G sırasıyla) tamamlandı. Ardından `revision_shap.py` sorunsuz tamamlandı.
+  Çıktılar `outputs/revision/` altında (blok A-G CSV/JSON'ları, `shap/*.csv`, `figures/*.png`)
+  ve `outputs/revision.zip` olarak paylaşıma hazır hale getirildi.
+
 ## 2026-09-18
 
 - `Kt_calculation.py`: `daily1` ve `daily2` Ho değerlerini tarih boyunca karşılaştıran PNG zaman serisi grafiği eklendi.

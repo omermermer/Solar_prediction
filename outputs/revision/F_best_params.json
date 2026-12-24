@@ -1,0 +1,130 @@
+{
+  "Hourly GHI": {
+    "DT": {
+      "min_samples_leaf": 2,
+      "max_depth": 10
+    },
+    "RF": {
+      "n_estimators": 500,
+      "min_samples_leaf": 2,
+      "max_features": 0.5,
+      "max_depth": 15
+    },
+    "GB": {
+      "subsample": 0.85,
+      "n_estimators": 500,
+      "min_samples_leaf": 20,
+      "max_depth": 4,
+      "learning_rate": 0.05
+    },
+    "k-NN": {
+      "weights": "distance",
+      "p": 1,
+      "n_neighbors": 15
+    },
+    "XGBoost": {
+      "subsample": 0.85,
+      "n_estimators": 500,
+      "min_child_weight": 10,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "colsample_bytree": 0.8
+    }
+  },
+  "Hourly DNI": {
+    "DT": {
+      "min_samples_leaf": 1,
+      "max_depth": 8
+    },
+    "RF": {
+      "n_estimators": 300,
+      "min_samples_leaf": 1,
+      "max_features": 0.7,
+      "max_depth": 10
+    },
+    "GB": {
+      "subsample": 0.85,
+      "n_estimators": 500,
+      "min_samples_leaf": 20,
+      "max_depth": 4,
+      "learning_rate": 0.05
+    },
+    "k-NN": {
+      "weights": "distance",
+      "p": 1,
+      "n_neighbors": 30
+    },
+    "XGBoost": {
+      "subsample": 0.85,
+      "n_estimators": 500,
+      "min_child_weight": 5,
+      "max_depth": 6,
+      "learning_rate": 0.02,
+      "colsample_bytree": 0.6
+    }
+  },
+  "Daily GHI": {
+    "DT": {
+      "min_samples_leaf": 20,
+      "max_depth": 20
+    },
+    "RF": {
+      "n_estimators": 300,
+      "min_samples_leaf": 4,
+      "max_features": 1.0,
+      "max_depth": 20
+    },
+    "GB": {
+      "subsample": 0.7,
+      "n_estimators": 500,
+      "min_samples_leaf": 5,
+      "max_depth": 3,
+      "learning_rate": 0.05
+    },
+    "k-NN": {
+      "weights": "distance",
+      "p": 2,
+      "n_neighbors": 10
+    },
+    "XGBoost": {
+      "subsample": 0.7,
+      "n_estimators": 500,
+      "min_child_weight": 1,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "colsample_bytree": 1.0
+    }
+  },
+  "Daily DNI": {
+    "DT": {
+      "min_samples_leaf": 10,
+      "max_depth": 12
+    },
+    "RF": {
+      "n_estimators": 300,
+      "min_samples_leaf": 4,
+      "max_features": 1.0,
+      "max_depth": 20
+    },
+    "GB": {
+      "subsample": 0.7,
+      "n_estimators": 500,
+      "min_samples_leaf": 5,
+      "max_depth": 3,
+      "learning_rate": 0.05
+    },
+    "k-NN": {
+      "weights": "distance",
+      "p": 2,
+      "n_neighbors": 10
+    },
+    "XGBoost": {
+      "subsample": 0.7,
+      "n_estimators": 300,
+      "min_child_weight": 10,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "colsample_bytree": 0.6
+    }
+  }
+}

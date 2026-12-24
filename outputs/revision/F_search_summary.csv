@@ -1,0 +1,21 @@
+task,model,cv_RMSE,best,search_s
+Hourly GHI,DT,90.9395596789717,"{""min_samples_leaf"": 2, ""max_depth"": 10}",1.3568784999661148
+Hourly GHI,RF,82.45154652849199,"{""n_estimators"": 500, ""min_samples_leaf"": 2, ""max_features"": 0.5, ""max_depth"": 15}",188.02407589997165
+Hourly GHI,GB,81.17213640729615,"{""subsample"": 0.85, ""n_estimators"": 500, ""min_samples_leaf"": 20, ""max_depth"": 4, ""learning_rate"": 0.05}",218.24596629990265
+Hourly GHI,k-NN,90.20180316058534,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 15}",34.00575019989628
+Hourly GHI,XGBoost,81.25315284729004,"{""subsample"": 0.85, ""n_estimators"": 500, ""min_child_weight"": 10, ""max_depth"": 4, ""learning_rate"": 0.05, ""colsample_bytree"": 0.8}",37.43270440003835
+Hourly DNI,DT,116.81304977956746,"{""min_samples_leaf"": 1, ""max_depth"": 8}",1.4554384000366554
+Hourly DNI,RF,109.25099758708762,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": 0.7, ""max_depth"": 10}",170.44183249992784
+Hourly DNI,GB,109.48182940281384,"{""subsample"": 0.85, ""n_estimators"": 500, ""min_samples_leaf"": 20, ""max_depth"": 4, ""learning_rate"": 0.05}",193.77037619997282
+Hourly DNI,k-NN,117.67927859972059,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 30}",26.687123400042765
+Hourly DNI,XGBoost,109.06653594970703,"{""subsample"": 0.85, ""n_estimators"": 500, ""min_child_weight"": 5, ""max_depth"": 6, ""learning_rate"": 0.02, ""colsample_bytree"": 0.6}",26.07171930000186
+Daily GHI,DT,0.8624281556465466,"{""min_samples_leaf"": 20, ""max_depth"": 20}",0.25020840007346123
+Daily GHI,RF,0.6922645973007657,"{""n_estimators"": 300, ""min_samples_leaf"": 4, ""max_features"": 1.0, ""max_depth"": 20}",14.525235600071028
+Daily GHI,GB,0.6536728774503286,"{""subsample"": 0.7, ""n_estimators"": 500, ""min_samples_leaf"": 5, ""max_depth"": 3, ""learning_rate"": 0.05}",18.422766500036232
+Daily GHI,k-NN,0.7201884180576641,"{""weights"": ""distance"", ""p"": 2, ""n_neighbors"": 10}",0.30986200005281717
+Daily GHI,XGBoost,0.654260903596878,"{""subsample"": 0.7, ""n_estimators"": 500, ""min_child_weight"": 1, ""max_depth"": 3, ""learning_rate"": 0.05, ""colsample_bytree"": 1.0}",10.903429899946786
+Daily DNI,DT,1.153983263886731,"{""min_samples_leaf"": 10, ""max_depth"": 12}",0.24425330001395196
+Daily DNI,RF,0.8813349926064136,"{""n_estimators"": 300, ""min_samples_leaf"": 4, ""max_features"": 1.0, ""max_depth"": 20}",14.470167999970727
+Daily DNI,GB,0.8104178036751096,"{""subsample"": 0.7, ""n_estimators"": 500, ""min_samples_leaf"": 5, ""max_depth"": 3, ""learning_rate"": 0.05}",18.646837300038897
+Daily DNI,k-NN,0.9433755661187117,"{""weights"": ""distance"", ""p"": 2, ""n_neighbors"": 10}",0.32597080001141876
+Daily DNI,XGBoost,0.8006759583950043,"{""subsample"": 0.7, ""n_estimators"": 300, ""min_child_weight"": 10, ""max_depth"": 4, ""learning_rate"": 0.05, ""colsample_bytree"": 0.6}",11.416469900053926
