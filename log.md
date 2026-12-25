@@ -18,6 +18,29 @@ Bu dosya, projede yapılan dosya ekleme/çıkarma ve önemli değişiklikleri ta
   (A,B,C → D → E,F,G sırasıyla) tamamlandı. Ardından `revision_shap.py` sorunsuz tamamlandı.
   Çıktılar `outputs/revision/` altında (blok A-G CSV/JSON'ları, `shap/*.csv`, `figures/*.png`)
   ve `outputs/revision.zip` olarak paylaşıma hazır hale getirildi.
+- `.gitignore`: `.venv/` satırı eklendi. Daha önce `.venv` yalnızca kendi içindeki otomatik
+  `.venv/.gitignore` (`*`) sayesinde izlenmiyordu; ana `.gitignore`'da açıkça belirtilmediği
+  için bu sağlamlaştırıldı.
+- `.claude/agents/code-to-methods-skill.md` ve `.claude/agents/software-mentor.md`: bu oturumda
+  yapılmış bir değişiklik değildi (çalışma kopyasında zaten silinmiş haldeydiler), commit'e
+  dahil edildi.
+- Yukarıdaki tüm değişiklikler iki commit ile `revision_1` branch'ine push edildi
+  (`6957e3f`, `a9410a2`).
+
+## 2026-12-25
+
+- `revision_experiments.py`: Reviewer 3'ün istediği ek analiz için `block_H` fonksiyonu
+  eklendi (`README_H.txt`'deki talimata göre). k-NN, DT, GB, RF, XGBoost havuzundan 3'lü,
+  4'lü ve 5'lü tüm stacking kombinasyonlarını kronolojik ayrımla (2015-2022 eğitim,
+  2023-2024 test) dört görev için (Hourly/Daily × GHI/DNI) dener; her kombinasyon için
+  R²/RMSE/fit süresini ve meta-learner (LinearRegression) ağırlıklarını kaydeder.
+  `--blocks` varsayılan listesi `ABCDEFG` → `ABCDEFGH` olarak güncellendi.
+  Çalıştırma: `python revision_experiments.py --blocks H` (~13 dakika sürdü).
+- Çıktılar: `outputs/revision/H_combinations.csv`, `outputs/revision/H_meta_weights.csv`
+  ve ikisini birleştiren `outputs/revision/H_outputs.zip` eklendi.
+- `README_H.txt` (ana dizin): Reviewer 3'ün talimatı eklendi.
+- `revision1/revision_experiments_rev1-2.py`: revizyon-1 çalışmasının eski (block H
+  öncesi) hali arşivlendi.
 
 ## 2026-09-18
 

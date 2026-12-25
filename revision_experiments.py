@@ -501,6 +501,35 @@ def block_G(df, daily_set="CF"):
     save(pd.DataFrame(cost).set_index(["task", "model"]), "G_cost")
 
 
+def block_H(df, daily_set="CF"):
+    """Equal-size base-learner combinations and meta-learner weights (chronological split)."""
+    import itertools
+    log("\n[H] Equal-size stacking combinations and meta-learner weights")
+    tasks = make_tasks(df, "zenith", daily_set)
+    b = base_models()
+    pool = [m for m in ["k-NN", "DT", "GB", "RF", "XGBoost"] if m in b]
+    rows, wrows = [], []
+    for k, t in tasks.items():
+        d, f, y = t["data"], t["feats"], t["target"]
+        tr, te = split(t, "chrono")
+        for size in range(3, len(pool) + 1):
+            for combo in itertools.combinations(pool, size):
+                st = StackingRegressor(estimators=[(n, clone(b[n])) for n in combo],
+                                       final_estimator=LinearRegression(), cv=5, n_jobs=-1)
+                t0 = time.perf_counter(); st.fit(d.iloc[tr][f], d.iloc[tr][y]); tf = time.perf_counter() - t0
+                p = st.predict(d.iloc[te][f])
+                name = "+".join(combo)
+                rows.append(dict(task=k, size=size, combo=name, R2=r2_score(d.iloc[te][y], p),
+                                 RMSE=np.sqrt(mean_squared_error(d.iloc[te][y], p)), fit_s=tf))
+                w = dict(task=k, size=size, combo=name, intercept=st.final_estimator_.intercept_)
+                for n, c in zip(combo, st.final_estimator_.coef_):
+                    w[n] = c
+                wrows.append(w)
+                log(f"  {k} {name:<32} R2={rows[-1]['R2']:.4f} RMSE={rows[-1]['RMSE']:.4f}")
+        save(pd.DataFrame(rows).set_index(["task", "size", "combo"]), "H_combinations")
+        save(pd.DataFrame(wrows).set_index(["task", "size", "combo"]), "H_meta_weights")
+
+
 def environment():
     env = {"python": sys.version.split()[0], "platform": platform.platform(),
            "processor": platform.processor(), "cpu_count": os.cpu_count(),
@@ -516,16 +545,16 @@ def environment():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--blocks", nargs="*", default=list("ABCDEFG"))
+    ap.add_argument("--blocks", nargs="*", default=list("ABCDEFGH"))
     ap.add_argument("--daily-set", default="CF")
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     environment()
     df = load()
     fn = {"A": block_A, "B": block_B, "C": block_C, "D": block_D, "E": block_E,
-          "F": block_F, "G": block_G}
+          "F": block_F, "G": block_G, "H": block_H}
     for b in a.blocks:
         t0 = time.perf_counter()
         f = fn[b]
-        f(df, a.daily_set) if b in "DEFG" else f(df)
+        f(df, a.daily_set) if b in "DEFGH" else f(df)
         log(f"[{b}] done in {time.perf_counter()-t0:.0f}s")
